@@ -1,0 +1,3819 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f3f6f7" />
+<title>RetailMind — Predict. Verify. Reduce Waste.</title>
+<meta name="description" content="RetailMind frontend prototype: AI-supported retail intelligence for small grocery shops in Bangladesh. Round 1 static mockup." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="i18n.js"></script>
+<script>
+  /* the saved theme is applied before first paint, so there is no flash */
+  (function(){
+    try{
+      var saved = window.localStorage.getItem("retailmind.theme.v1");
+      var theme = saved === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    }catch(e){ document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<style>
+/* ============================================================================
+   RetailMind · premium AI retail OS — design system v9
+   Midnight Navy + Emerald + Teal + Warm Gold identity · fully coordinated light & dark themes.
+   Single source of truth for UI. Structure, class names, ids and behaviour
+   from the prototype are preserved.
+   ========================================================================== */
+
+/* ---------- tokens · light ---------- */
+:root{
+  color-scheme:light;
+
+  /* brand — midnight navy · emerald · teal · warm gold */
+  --navy:#142C38;
+  --navy-2:#1B3A46;
+  --navy-3:#0F2430;
+  --teal:#138A83;
+  --teal-deep:#0E6F6A;
+  --teal-soft:#1FA096;
+  --emerald:#28A77D;
+  --emerald-2:#43B98A;
+  --gold:#E6AD50;
+  --gold-deep:#C08F35;
+  --gold-soft:#F9EBD0;
+
+  --cream:#F3F6F7;
+  --lav:#DCF1EE;
+  --peri:#8FD6CE;
+  --ice:#A8E3D8;
+  --softblue:#2E9E94;
+  --accent:#138A83;
+  --accent-deep:#0E6F6A;
+  --accent-soft:#28A77D;
+
+  /* legacy aliases (inline styles in the markup still reference these) */
+  --peach:#DCF1EE;
+  --peach-strong:#8FD6CE;
+  --peach-deep:#2E9E94;
+  --lavender:#8FD6CE;
+  --lavender-soft:#DCF1EE;
+  --plum:#138A83;
+  --plum-deep:#0E6F6A;
+  --midnight:#142C38;
+  --dark:#0F2430;
+  --violet:#28A77D;
+  --violet-strong:#138A83;
+  --violet-deep:#0E6F6A;
+  --violet-soft:#DCF1EE;
+  --bg:#F3F6F7;
+  --surface:#FFFFFF;
+  --text:#172D37;
+  --ink2:#3A5560;
+  --muted:#687C83;
+  --line:#DCE6E7;
+  --line-strong:#C7D8DA;
+
+  /* derived surfaces */
+  --bg-2:#E8EFF0;
+  --surface-2:#F7FAFA;
+  --surface-3:#EAF2F1;
+  --subtle:#E9F2F1;
+  --subtle-2:#DDEBEA;
+  --input:#FBFDFD;
+  --hairline:#E7F0F0;
+  --panel:rgba(255,255,255,.96);
+  --topbar:rgba(243,246,247,.86);
+  --float:rgba(255,255,255,.94);
+  --dot:rgba(23,45,55,.06);
+  --scroll:rgba(19,138,131,.35);
+  --scroll-hover:rgba(19,138,131,.5);
+  --overlay:rgba(20,44,56,.52);
+  --sidebar:#142C38;
+  --sidebar-2:#1B3A46;
+  --topnav:#FFFFFF;
+  --card:#FFFFFF;
+  --card-2:#EAF2F1;
+  --goldsoft:#FBEFD8;
+  --goldline:#F2DFBE;
+
+  /* status */
+  --good:#167A5E; --good-bg:#E6F5EF; --good-line:#CBE9DC;
+  --warn:#96631A; --warn-bg:#FCF3E2; --warn-line:#F2E2C4;
+  --bad:#A44A3F;  --bad-bg:#FBEEE9;  --bad-line:#F1D8D0;
+  --info:#1C7C86; --info-bg:#E8F4F5; --info-line:#CFE7E9;
+
+  /* legacy status aliases */
+  --green600:var(--good);
+  --green500:var(--accent);
+  --green800:var(--midnight);
+  --green900:var(--dark);
+  --amber:var(--warn);
+  --amberBg:var(--warn-bg);
+  --red:var(--bad);
+  --redBg:var(--bad-bg);
+  --blue:var(--info);
+  --blueBg:var(--info-bg);
+  --ink:var(--text);
+  --mint:var(--good-bg);
+  --mint2:var(--surface-2);
+
+  /* shape */
+  --r-xs:8px; --r-sm:10px; --r:14px; --r-md:16px; --r-lg:20px;
+  --r-xl:26px; --r-pill:999px;
+
+  /* elevation */
+  --shadow-xs:0 1px 2px rgba(20,44,56,.06);
+  --shadow-sm:0 1px 2px rgba(20,44,56,.05), 0 10px 24px -18px rgba(20,44,56,.28);
+  --shadow-md:0 2px 4px rgba(20,44,56,.05), 0 24px 48px -30px rgba(20,44,56,.34);
+  --shadow-lg:0 34px 74px -44px rgba(15,42,54,.5);
+  --glow:0 14px 30px -16px rgba(19,138,131,.45);
+
+  /* motion */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --t-fast:.15s; --t:.26s; --t-slow:.5s;
+
+  /* type */
+  --font:'Hanken Grotesk','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Hanken Grotesk','Hind Siliguri',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+}
+
+/* ---------- tokens · dark ---------- */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+
+  --navy:#0C1821;
+  --navy-2:#12232E;
+  --navy-3:#08151D;
+  --teal:#39B7AA;
+  --teal-deep:#2A968C;
+  --teal-soft:#5FD6C9;
+  --emerald:#50C99A;
+  --emerald-2:#61D3A2;
+  --gold:#F0BC62;
+  --gold-deep:#D9A44A;
+  --gold-soft:#3A3120;
+
+  --cream:#F0F6F6;
+  --lav:#6FD8CC;
+  --peri:#48C7B9;
+  --ice:#93E3D2;
+  --softblue:#5FC8BC;
+  --accent:#39B7AA;
+  --accent-deep:#2A968C;
+  --accent-soft:#5FD6C9;
+
+  --peach:#6FD8CC;
+  --peach-strong:#48C7B9;
+  --peach-deep:#2A968C;
+  --lavender:#48C7B9;
+  --lavender-soft:#1C3A44;
+  --plum:#7FE3D6;
+  --plum-deep:#63D2C3;
+  --midnight:#0E222C;
+  --dark:#08151D;
+  --violet:#48C7B9;
+  --violet-strong:#7FE3D6;
+  --violet-deep:#2A968C;
+  --violet-soft:#48C7B9;
+  --bg:#0C1821;
+  --surface:#1A303C;
+  --text:#F0F6F6;
+  --ink2:#D6E4E6;
+  --muted:#A9BEC4;
+  --line:#304954;
+  --line-strong:#3C5A66;
+
+  --bg-2:#12232E;
+  --surface-2:#213B47;
+  --surface-3:#25414E;
+  --subtle:#203946;
+  --subtle-2:#294752;
+  --input:#18303B;
+  --hairline:#26404B;
+  --panel:rgba(26,48,60,.97);
+  --topbar:rgba(12,24,33,.86);
+  --float:rgba(26,48,60,.95);
+  --dot:rgba(240,246,246,.06);
+  --scroll:rgba(57,183,170,.32);
+  --scroll-hover:rgba(57,183,170,.5);
+  --overlay:rgba(3,10,15,.68);
+  --sidebar:#08151D;
+  --sidebar-2:#102631;
+  --topnav:#152A36;
+  --card:#1A303C;
+  --card-2:#213B47;
+  --goldsoft:#332B19;
+  --goldline:#4B3F26;
+
+  --good:#7FDFBE; --good-bg:#14352E; --good-line:#1F4A41;
+  --warn:#F0BC62; --warn-bg:#33291A; --warn-line:#4C3E28;
+  --bad:#E9A08C;  --bad-bg:#3A2320;  --bad-line:#52302A;
+  --info:#7FD3D8; --info-bg:#1E3C44; --info-line:#2C5560;
+
+  --shadow-xs:0 1px 2px rgba(3,10,15,.42);
+  --shadow-sm:0 1px 2px rgba(3,10,15,.34), 0 10px 26px -18px rgba(3,10,15,.75);
+  --shadow-md:0 2px 6px rgba(3,10,15,.42), 0 24px 50px -30px rgba(3,10,15,.85);
+  --shadow-lg:0 36px 80px -46px rgba(3,10,15,.9);
+  --glow:0 14px 30px -16px rgba(57,183,170,.35);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  font-family:var(--font); font-size:14.5px; line-height:1.62; color:var(--text);
+  background:var(--bg); -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility; font-feature-settings:"tnum" 1;
+  transition:background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+body.auth-open{overflow:hidden}
+body.auth-open .app{display:none}
+::selection{background:rgba(143,214,206,.28); color:var(--text)}
+h1,h2,h3,h4{margin:0; font-family:var(--display); font-weight:600; line-height:1.28; letter-spacing:-.015em; color:var(--text)}
+p{margin:0}
+a{color:inherit}
+.en{font-family:'Hanken Grotesk','Inter',system-ui,sans-serif}
+.small{font-size:12px; line-height:1.6}
+.tiny{font-size:11px; line-height:1.6}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--violet); outline-offset:2px; border-radius:6px}
+*{scrollbar-width:thin; scrollbar-color:var(--scroll) transparent}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--scroll); border-radius:99px; border:2px solid transparent; background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover); background-clip:content-box}
+
+/* ---------- ambient backdrop ---------- */
+.bgart{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(820px 500px at 92% -12%, rgba(143,214,206,.30), transparent 64%),
+    radial-gradient(720px 460px at -8% 104%, rgba(67,185,138,.14), transparent 64%),
+    var(--bg);
+  transition:background-color var(--t) var(--ease);
+}
+:root[data-theme="dark"] .bgart{
+  background:
+    radial-gradient(820px 500px at 92% -12%, rgba(57,183,170,.16), transparent 64%),
+    radial-gradient(720px 460px at -8% 104%, rgba(80,201,154,.10), transparent 64%),
+    var(--bg);
+}
+.bgart::after{
+  content:""; position:absolute; inset:0;
+  background:url("assets/bg-blocks-green.jpg") center / cover no-repeat;
+  opacity:.05; filter:hue-rotate(0deg) saturate(.55) contrast(.92);
+}
+:root[data-theme="dark"] .bgart::after{opacity:.07}
+
+/* ---------- app shell ---------- */
+.app{
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:264px minmax(0,1fr);
+  min-height:100vh;
+}
+main{
+  min-width:0; width:100%; max-width:1500px;
+  margin:0 auto; padding:24px 34px 72px;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:sticky; top:0; height:100vh;
+  display:flex; flex-direction:column; gap:2px;
+  padding:22px 16px 18px;
+  overflow-y:auto; overflow-x:hidden;
+  color:#dcedef;
+  background:
+    radial-gradient(520px 280px at 86% -12%, rgba(143,214,206,.34), transparent 70%),
+    radial-gradient(420px 320px at 8% 104%, rgba(143,214,206,.22), transparent 70%),
+    linear-gradient(180deg,#142c38 0%, #16323d 62%, #122a34 100%);
+  border-right:1px solid rgba(220,241,238,.12);
+  transition:background var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+:root[data-theme="dark"] .sidebar{
+  background:
+    radial-gradient(520px 280px at 86% -12%, rgba(147,227,210,.20), transparent 70%),
+    radial-gradient(420px 320px at 8% 104%, rgba(72,199,185,.16), transparent 70%),
+    linear-gradient(180deg,#0f2430 0%, #0a1b24 62%, #0c1821 100%);
+  border-right-color:rgba(72,199,185,.14);
+}
+.brand{
+  display:flex; align-items:center; gap:11px;
+  padding:2px 6px 18px; margin-bottom:10px;
+  border-bottom:1px solid rgba(220,241,238,.14);
+}
+.brandmark{
+  width:36px; height:36px; flex:0 0 auto; border-radius:11px;
+  filter:drop-shadow(0 8px 18px rgba(143,214,206,.4));
+}
+.brand strong{
+  display:block; font-family:var(--font);
+  font-size:16.5px; font-weight:600; letter-spacing:-.01em; color:#f3f6f7;
+}
+.brand span{
+  display:block; margin-top:3px;
+  font-family:var(--mono); font-size:8px; font-weight:400;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(207,237,233,.66);
+}
+.navlabel{
+  padding:14px 10px 8px;
+  font-family:var(--mono); font-size:8px; letter-spacing:.22em;
+  text-transform:uppercase; color:rgba(207,237,233,.46);
+}
+#navlist{display:flex; flex-direction:column; gap:3px}
+.navbtn{
+  position:relative; display:flex; align-items:center; gap:11px;
+  width:100%; padding:10px 12px; text-align:left;
+  border:1px solid transparent; border-radius:12px;
+  background:transparent; color:#c6dee0;
+  font-family:inherit; font-size:13.5px; font-weight:500;
+  cursor:pointer;
+  transition:background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+             border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.navbtn svg{width:18px; height:18px; flex:0 0 auto; opacity:.8; transition:opacity .2s, transform .3s var(--ease)}
+.navbtn small{
+  display:block; margin-top:1px;
+  font-family:var(--mono); font-size:8px; font-weight:400;
+  letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(207,237,233,.5); transition:color .2s;
+}
+.navbtn:hover{
+  background:rgba(220,241,238,.10);
+  border-color:rgba(220,241,238,.16); color:#f3f6f7;
+}
+.navbtn:hover svg{opacity:1; transform:translateY(-1px)}
+.navbtn.active{
+  color:#ffffff; border-color:rgba(220,241,238,.26);
+  background:linear-gradient(100deg, rgba(143,214,206,.34), rgba(143,214,206,.14));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 12px 26px -20px rgba(14,111,106,.9);
+}
+.navbtn.active svg{opacity:1; color:#cfede8}
+.navbtn.active small{color:rgba(207,237,232,.85)}
+.sidebar-foot{
+  margin-top:auto; padding:16px 10px 2px;
+  border-top:1px solid rgba(220,241,238,.14);
+  font-size:10px; line-height:1.7; letter-spacing:.03em;
+  color:rgba(207,237,233,.58);
+}
+.phasechip{
+  display:inline-flex; align-items:center; gap:7px; margin-top:10px;
+  padding:5px 10px; border-radius:var(--r-pill);
+  background:rgba(143,214,206,.16); border:1px solid rgba(220,241,238,.28);
+  font-family:var(--mono); font-size:8px; letter-spacing:.1em;
+  text-transform:uppercase; color:#cfede8;
+}
+.dot{
+  width:6px; height:6px; border-radius:50%; background:#8fd6ce;
+  animation:pulse 2.6s var(--ease) infinite;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; flex-wrap:wrap;
+  padding:14px 0 15px; margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+  background:var(--topbar);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  transition:background var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.topbar h2{font-size:23px; letter-spacing:-.02em}
+.topbar .sub{
+  margin-top:4px; font-family:var(--mono);
+  font-size:8.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted);
+}
+.topbar .row{justify-content:flex-end; gap:9px}
+.shopbox{
+  display:flex; align-items:center; gap:9px;
+  padding:5px 10px 5px 6px;
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r); box-shadow:var(--shadow-xs);
+  cursor:pointer;
+  transition:border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.shopbox:hover{border-color:var(--lavender); box-shadow:var(--shadow-sm); transform:translateY(-1px)}
+.shopbox .av{
+  width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+  background:linear-gradient(145deg, var(--peach-strong), var(--plum));
+  color:#f3f6f7; font-family:var(--font); font-weight:700; font-size:11px;
+  box-shadow:0 6px 14px -8px rgba(14,111,106,.8);
+}
+.shopbox .shopid{min-width:0}
+.shopbox strong{
+  display:block; max-width:190px; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; font-size:12px; font-weight:600; line-height:1.25; color:var(--text);
+}
+.shopbox span{font-size:9.5px; color:var(--muted)}
+.shopbox .rolechip{
+  font-size:8px; padding:2px 7px; letter-spacing:.02em;
+  background:var(--good-bg); color:var(--good); border-color:var(--good-line);
+}
+#logoutBtn{
+  height:32px; padding:0 12px; font-size:11px;
+  border-radius:var(--r-sm); color:var(--muted);
+}
+#logoutBtn:hover{color:var(--bad); border-color:var(--bad-line); background:var(--bad-bg)}
+.langswitch{
+  display:inline-flex; gap:2px; padding:3px;
+  border-radius:var(--r-pill);
+  background:var(--subtle); border:1px solid var(--line);
+  transition:background var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.langswitch button{
+  border:0; background:transparent; padding:5px 11px; border-radius:var(--r-pill);
+  font-family:var(--font); font-size:10.5px; font-weight:600; letter-spacing:.03em;
+  color:var(--muted); cursor:pointer;
+  transition:background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+}
+.langswitch button:hover{color:var(--text)}
+.langswitch button.active{background:var(--surface); color:var(--plum); box-shadow:var(--shadow-xs)}
+:root[data-theme="dark"] .langswitch button.active{color:var(--peach-strong)}
+
+/* ---------- theme switch ---------- */
+.themebtn{
+  width:36px; height:36px; flex:0 0 auto; padding:0;
+  display:grid; place-items:center;
+  border:1px solid var(--line-strong); border-radius:11px;
+  background:var(--surface); color:var(--ink2);
+  cursor:pointer;
+  transition:background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t) var(--ease);
+}
+.themebtn svg{width:17px; height:17px}
+.themebtn .i-sun{display:none}
+:root[data-theme="dark"] .themebtn .i-sun{display:block}
+:root[data-theme="dark"] .themebtn .i-moon{display:none}
+.themebtn:hover{
+  color:var(--plum); border-color:var(--lavender);
+  background:var(--subtle); transform:rotate(-8deg);
+}
+:root[data-theme="dark"] .themebtn:hover{color:var(--peach-strong)}
+
+/* ---------- layout primitives ---------- */
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr)); perspective:900px}
+.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{display:flex; flex-direction:column; gap:16px}
+.stack[hidden]{display:none!important}
+.row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.between{justify-content:space-between}
+.divider{height:1px; background:var(--line); margin:16px 0; border:0}
+.meter{
+  grid-column:1/-1; position:relative; height:6px; overflow:hidden;
+  border-radius:var(--r-pill); background:var(--subtle-2);
+}
+.meter i{
+  display:block; height:100%; border-radius:inherit; position:relative; overflow:hidden;
+  background:linear-gradient(90deg, var(--lavender), var(--plum));
+  transform-origin:left; animation:meterGrow 1.1s var(--ease-out) backwards;
+}
+.meter i::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform:translateX(-100%); animation:sheen 3.2s var(--ease) infinite;
+}
+:root[data-theme="dark"] .meter i::after{opacity:.35}
+
+/* ---------- surfaces ---------- */
+.card{
+  position:relative; padding:20px 20px 18px;
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-md); box-shadow:var(--shadow-sm);
+  transition:border-color var(--t), box-shadow var(--t), background var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.card:hover{border-color:var(--line-strong); box-shadow:var(--shadow-md)}
+.card h3{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:15px; font-weight:600; letter-spacing:-.01em;
+}
+.card h3 .en{
+  font-family:var(--mono); font-size:8px; font-weight:400;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.card > p{margin-top:4px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:22px; flex-wrap:wrap;
+  padding:26px 28px; border-radius:var(--r-xl); color:#f3f6f7;
+  background:
+    radial-gradient(560px 280px at 88% -34%, rgba(143,214,206,.34), transparent 68%),
+    radial-gradient(460px 260px at 4% 124%, rgba(143,214,206,.30), transparent 70%),
+    linear-gradient(120deg, #142c38 0%, #1b3a46 52%, #102733 100%);
+  border:1px solid rgba(220,241,238,.18);
+  box-shadow:var(--shadow-lg);
+}
+:root[data-theme="dark"] .hero::after{
+  background:radial-gradient(circle at 32% 32%, rgba(143,214,206,.30), rgba(72,199,185,.14) 46%, transparent 70%);
+}
+:root[data-theme="dark"] .hero{
+  background:
+    radial-gradient(560px 280px at 88% -34%, rgba(147,227,210,.22), transparent 68%),
+    radial-gradient(460px 260px at 4% 124%, rgba(72,199,185,.20), transparent 70%),
+    linear-gradient(120deg, #0e2531 0%, #113039 52%, #0f2430 100%);
+  border-color:rgba(72,199,185,.2);
+}
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(243,246,247,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243,246,247,.05) 1px, transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(380px 210px at 84% 18%, #000, transparent 74%);
+  mask-image:radial-gradient(380px 210px at 84% 18%, #000, transparent 74%);
+}
+.hero::after{
+  content:""; position:absolute; top:-70px; right:-50px;
+  width:240px; height:240px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 32% 32%, rgba(220,241,238,.55), rgba(143,214,206,.22) 46%, transparent 70%);
+  filter:blur(6px); animation:float 15s var(--ease) infinite;
+}
+.hero > div{position:relative; z-index:2}
+.hero .eyebrow{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.28em;
+  text-transform:uppercase; color:#cfede8;
+}
+.hero .eyebrow::before{
+  content:""; width:5px; height:5px; border-radius:50%;
+  background:var(--peach-strong); box-shadow:0 0 0 4px rgba(143,214,206,.16);
+  animation:pulse 2.6s var(--ease) infinite;
+}
+.hero h1{
+  margin-top:10px; font-size:29px; font-weight:600;
+  letter-spacing:-.025em; line-height:1.25; color:#ffffff;
+}
+.hero p{margin-top:8px; max-width:56ch; font-size:12.5px; line-height:1.65; color:#d8eaec}
+.hero .score{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 18px; border-radius:var(--r);
+  background:rgba(243,246,247,.08); border:1px solid rgba(220,241,238,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.hero .score b{
+  font-size:32px; font-weight:700; line-height:1; letter-spacing:-.03em;
+  color:#F2C877; font-variant-numeric:tabular-nums;
+  text-shadow:0 6px 20px rgba(230,173,80,.42);
+}
+.hero .score span{font-size:10px; line-height:1.55; letter-spacing:.06em; color:#c4dee1}
+.hero .score span .en{font-family:var(--mono); font-size:8px; letter-spacing:.14em; color:#a3c6ca}
+
+/* ---------- retail illustration (hero) ---------- */
+.hero-art{
+  position:absolute; right:0; bottom:0; z-index:1;
+  width:240px; height:auto; pointer-events:none;
+  opacity:.95; animation:float 13s var(--ease) infinite;
+}
+.hero > .hero-art-wrap{
+  position:absolute; right:180px; bottom:0; z-index:1;
+  width:240px; height:166px; pointer-events:none; overflow:hidden;
+}
+.hero-art-wrap::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(100deg, transparent 20%, rgba(220,241,238,.16) 46%, transparent 66%);
+  transform:translateX(-110%);
+  animation:scanSweep 6.5s var(--ease) infinite;
+}
+.illu{display:block; overflow:visible}
+.illu-scene{width:100%; height:auto}
+
+/* ---------- KPI ---------- */
+.kpi{padding:18px; overflow:hidden; animation:riseIn .55s var(--ease-out) backwards; transform-origin:center bottom}
+.kpi .lbl{
+  display:flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:8px; font-weight:400;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.kpi .val{
+  margin-top:8px; font-family:var(--font); font-size:26px; font-weight:700;
+  letter-spacing:-.03em; line-height:1.15; color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.kpi .dlt{
+  display:inline-flex; align-items:center; gap:4px; margin-top:9px;
+  padding:3px 8px; border-radius:var(--r-pill);
+  background:var(--good-bg); color:var(--good);
+  font-size:9.5px; font-weight:600; letter-spacing:.02em;
+}
+.kpi .dlt.warn{background:var(--warn-bg); color:var(--warn)}
+.kpi:hover{transform:translateY(-3px) rotateX(1.4deg); border-color:var(--lavender)}
+.kpi::after{
+  content:""; position:absolute; right:-40px; bottom:-60px;
+  width:150px; height:150px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(143,214,206,.20), transparent 66%);
+  opacity:0; transition:opacity var(--t);
+}
+.kpi:hover::after{opacity:1}
+.grid.g4 .kpi:nth-child(2){animation-delay:.05s}
+.grid.g4 .kpi:nth-child(3){animation-delay:.1s}
+.grid.g4 .kpi:nth-child(4){animation-delay:.15s}
+
+/* ---------- action list ---------- */
+.actions{display:flex; flex-direction:column; gap:9px; margin-top:14px}
+.action{
+  position:relative; overflow:hidden;
+  display:grid; grid-template-columns:36px minmax(0,1fr);
+  gap:12px; align-items:start; padding:13px 14px;
+  border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface);
+  transition:border-color var(--t), box-shadow var(--t), transform var(--t) var(--ease), background var(--t);
+  animation:riseIn .5s var(--ease-out) backwards;
+}
+.action::before{
+  content:""; position:absolute; left:0; top:12px; bottom:12px;
+  width:2px; border-radius:2px; background:var(--peach-strong); opacity:.55;
+  transition:opacity var(--t);
+}
+.action:hover{border-color:var(--line-strong); box-shadow:var(--shadow-sm); transform:translateX(2px); background:var(--surface-2)}
+.action:hover::before{opacity:1}
+.action .ic{
+  width:36px; height:36px; border-radius:11px; display:grid; place-items:center;
+  background:var(--lavender-soft); color:var(--plum);
+  transition:transform var(--t) var(--ease), background var(--t), color var(--t);
+}
+.action:hover .ic{transform:scale(1.06) rotate(-3deg)}
+.action .ic svg{width:18px; height:18px}
+.action.urgent .ic{background:var(--bad-bg); color:var(--bad)}
+.action.warn .ic{background:var(--warn-bg); color:var(--warn)}
+.action h4{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; font-weight:600; line-height:1.4}
+.action p{margin-top:4px; font-size:11.5px; line-height:1.6; color:var(--muted)}
+.action .btns{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
+.actions .action:nth-child(2){animation-delay:.06s}
+.actions .action:nth-child(3){animation-delay:.12s}
+.actions .action:nth-child(4){animation-delay:.18s}
+.actions .action:nth-child(5){animation-delay:.24s}
+
+/* ---------- charts ---------- */
+.bars{display:flex; align-items:flex-end; gap:10px; height:132px; margin-top:16px}
+.barc{flex:1; min-width:0; display:grid; grid-template-rows:1fr auto auto; align-items:end; gap:6px; height:100%; text-align:center}
+.barc i{
+  display:block; align-self:end; width:100%; min-height:6px; border-radius:6px 6px 3px 3px;
+  background:linear-gradient(180deg, var(--lavender), var(--plum));
+  box-shadow:0 8px 18px -14px rgba(14,111,106,.9);
+  transform-origin:bottom; animation:barGrow .95s var(--ease-out) backwards;
+  transition:filter var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.barc:hover i{filter:brightness(1.08) saturate(1.05); transform:scaleY(1.02)}
+.barc b{font-size:10px; font-weight:500; color:var(--muted)}
+.barc em{font-family:var(--mono); font-size:8.5px; font-style:normal; color:var(--muted)}
+.barc:nth-child(2) i{animation-delay:.05s}
+.barc:nth-child(3) i{animation-delay:.1s}
+.barc:nth-child(4) i{animation-delay:.15s}
+.barc:nth-child(5) i{animation-delay:.2s}
+.barc:nth-child(6) i{animation-delay:.25s}
+.barc:nth-child(7) i{animation-delay:.3s}
+
+/* ---------- tables ---------- */
+.tablewrap{
+  margin-top:14px; overflow-x:auto;
+  border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface);
+}
+table{width:100%; min-width:640px; border-collapse:collapse; font-size:12.5px}
+th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--hairline); white-space:nowrap}
+th{
+  background:var(--surface-2); color:var(--muted);
+  font-family:var(--mono); font-size:8px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase;
+}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background var(--t-fast)}
+tbody tr:hover{background:var(--surface-2)}
+td .name{display:block; font-weight:600; color:var(--text)}
+td .name small{display:block; margin-top:1px; font-size:10.5px; font-weight:400; color:var(--muted)}
+
+/* ---------- key/value rows ---------- */
+.kv{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:12px; padding:9px 0;
+  border-bottom:1px dashed var(--hairline); font-size:12.5px;
+}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv strong{font-weight:600; text-align:right; color:var(--text)}
+
+/* ---------- chips ---------- */
+.chip{
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 9px; border-radius:var(--r-pill);
+  background:var(--good-bg); border:1px solid var(--good-line); color:var(--good);
+  font-family:var(--font); font-size:9px; font-weight:600;
+  letter-spacing:.04em; line-height:1.7; white-space:nowrap;
+}
+.chip.amber{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn)}
+.chip.red{background:var(--bad-bg); border-color:var(--bad-line); color:var(--bad)}
+.chip.blue{background:var(--info-bg); border-color:var(--info-line); color:var(--info)}
+.chip.grey{background:var(--subtle); border-color:var(--line-strong); color:var(--muted)}
+.chip.outline{background:transparent; border-color:var(--line-strong); color:var(--muted)}
+.chip.mint{background:var(--good-bg); border-color:var(--good-line); color:var(--good)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:9px 14px; border-radius:var(--r-sm);
+  border:1px solid var(--line-strong); background:var(--surface); color:var(--text);
+  font-family:inherit; font-size:12px; font-weight:600; letter-spacing:.01em;
+  cursor:pointer; position:relative; overflow:hidden;
+  transition:transform var(--t-fast) var(--ease), box-shadow var(--t-fast),
+             background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.btn:hover{border-color:var(--lavender); box-shadow:var(--shadow-sm); transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985); box-shadow:none}
+.btn.primary{
+  background:linear-gradient(135deg, #1fa096 0%, #138a83 52%, #0e6f6a 100%);
+  border-color:transparent; color:#f3f6f7; box-shadow:var(--glow);
+}
+.btn.primary:hover{background:linear-gradient(135deg, #2aa79e, #0e6f6a); color:#f3f6f7}
+:root[data-theme="dark"] .btn.primary{
+  background:linear-gradient(135deg, #7fe3d6 0%, #5fd6c9 52%, #28a77d 100%);
+  color:#08222a;
+}
+:root[data-theme="dark"] .btn.primary:hover{background:linear-gradient(135deg, #c6f5ee, #63d2c3); color:#08222a}
+.btn.ghost{background:var(--subtle); border-color:var(--line-strong); color:var(--plum)}
+.btn.ghost:hover{background:var(--subtle-2)}
+:root[data-theme="dark"] .btn.ghost{color:var(--peach-strong)}
+.btn.sm{font-size:11px; padding:6px 11px; border-radius:9px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5; cursor:not-allowed; transform:none; box-shadow:none}
+
+/* ---------- forms ---------- */
+.field{display:flex; flex-direction:column; gap:6px}
+.field label{font-size:11px; font-weight:600; letter-spacing:.01em; color:var(--muted)}
+input,select{
+  width:100%; padding:10px 12px;
+  border:1px solid var(--line-strong); border-radius:var(--r-sm);
+  background-color:var(--input); color:var(--text);
+  font-family:inherit; font-size:13px;
+  transition:border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+}
+input::placeholder{color:var(--muted); opacity:.75}
+input:hover,select:hover{border-color:var(--lavender)}
+input:focus,select:focus{
+  outline:none; background-color:var(--surface);
+  border-color:var(--violet); box-shadow:0 0 0 3px rgba(72,199,185,.18);
+}
+:root[data-theme="dark"] input:focus,:root[data-theme="dark"] select:focus{box-shadow:0 0 0 3px rgba(72,199,185,.22)}
+select{
+  -webkit-appearance:none; appearance:none; padding-right:32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2377707D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+}
+:root[data-theme="dark"] select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B7AEBE' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ---------- price check result ---------- */
+.result{margin-top:14px; padding:14px 15px; border-radius:var(--r); border:1px solid var(--line); background:var(--surface-2)}
+.result b{display:block; font-size:14px; font-weight:600; color:var(--text)}
+.result p{margin-top:5px; color:var(--ink2)}
+.result .tiny{margin-top:8px; color:var(--muted)}
+.result.ok{background:var(--good-bg); border-color:var(--good-line); animation:popIn .4s var(--ease-out)}
+.result.ok b{color:var(--good)}
+.result.warn{background:var(--warn-bg); border-color:var(--warn-line)}
+.result.warn b{color:var(--warn)}
+.result.bad{background:var(--bad-bg); border-color:var(--bad-line)}
+.result.bad b{color:var(--bad)}
+
+/* ---------- expiry ---------- */
+.expiry{
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:10px 16px; align-items:center; padding:16px;
+  border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface); box-shadow:var(--shadow-xs);
+  transition:border-color var(--t), box-shadow var(--t), transform var(--t) var(--ease);
+}
+.expiry:hover{box-shadow:var(--shadow-sm); transform:translateY(-1px)}
+.expiry h4{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; font-weight:600}
+.expiry .daybig{
+  font-family:var(--font); font-size:24px; font-weight:700;
+  letter-spacing:-.03em; line-height:1.05; text-align:right; color:var(--text);
+}
+.expiry .daybig small{
+  display:block; margin-top:3px;
+  font-family:var(--mono); font-size:8px; font-weight:400;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.expiry.crit{border-color:var(--bad-line); background:linear-gradient(180deg,var(--bad-bg),var(--surface))}
+.expiry.warn{border-color:var(--warn-line); background:linear-gradient(180deg,var(--warn-bg),var(--surface))}
+.expiry > .small{grid-column:1/-1}
+
+/* ---------- assistant chat ---------- */
+.mark{
+  width:32px; height:32px; flex:0 0 auto; border-radius:10px;
+  display:grid; place-items:center;
+  background:linear-gradient(145deg, var(--peach-strong), var(--plum));
+  color:#f3f6f7; font-family:var(--font); font-weight:700; font-size:14px;
+  box-shadow:0 10px 20px -12px rgba(14,111,106,.9);
+}
+.chat{
+  display:flex; flex-direction:column; height:min(580px,74vh);
+  overflow:hidden; border:1px solid var(--line); border-radius:var(--r-md);
+  background:var(--surface); box-shadow:var(--shadow-sm);
+}
+.chathead{
+  display:flex; align-items:center; gap:10px; padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+}
+.chathead strong{font-size:13px; font-weight:600}
+.chathead .tiny{font-size:10px}
+.chathead .chip{margin-left:auto; font-size:8px}
+.chatbody{
+  flex:1; overflow-y:auto; padding:16px;
+  display:flex; flex-direction:column; gap:10px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0/20px 20px,
+    var(--surface-2);
+}
+.msg{
+  max-width:86%; padding:10px 13px; border-radius:14px;
+  font-size:13px; line-height:1.6;
+  animation:msgIn .36s var(--ease-out) backwards;
+}
+.msg.bot{
+  align-self:flex-start; background:var(--surface);
+  border:1px solid var(--line); border-bottom-left-radius:5px;
+  box-shadow:var(--shadow-xs);
+}
+.msg.me{
+  align-self:flex-end; color:#f3f6f7;
+  background:linear-gradient(135deg, var(--plum), var(--plum-deep));
+  border-bottom-right-radius:5px; box-shadow:var(--glow);
+}
+:root[data-theme="dark"] .msg.me{color:#08222a; background:linear-gradient(135deg,#7fe3d6,#63d2c3)}
+.msg .src{
+  display:block; margin-top:7px;
+  font-family:var(--mono); font-size:8px; letter-spacing:.04em;
+  line-height:1.6; color:var(--muted);
+}
+.msg.me .src{color:rgba(243,246,247,.72)}
+:root[data-theme="dark"] .msg.me .src{color:rgba(8,34,42,.65)}
+.chipsrow{
+  display:flex; gap:7px; flex-wrap:wrap; padding:11px 14px;
+  border-top:1px solid var(--line); background:var(--surface);
+}
+.chipsrow button{
+  padding:6px 11px; border-radius:var(--r-pill);
+  border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink2);
+  font-family:inherit; font-size:10.5px; font-weight:500; cursor:pointer;
+  transition:border-color var(--t-fast), color var(--t-fast), background var(--t-fast), transform var(--t-fast) var(--ease);
+}
+.chipsrow button:hover{
+  border-color:var(--lavender); background:var(--subtle);
+  color:var(--plum); transform:translateY(-1px);
+}
+.chatinput{display:flex; gap:8px; padding:11px 12px; border-top:1px solid var(--line); background:var(--surface)}
+.chatinput input{flex:1; min-width:0}
+.chatinput .btn{flex:0 0 auto}
+.typing{display:flex; gap:5px; align-items:center}
+.typing i{
+  width:22px; height:7px; border-radius:4px; background:var(--lavender-soft);
+  animation:skeleton 1.2s var(--ease) infinite;
+}
+.typing i:nth-child(2){animation-delay:.14s; width:16px}
+.typing i:nth-child(3){animation-delay:.28s; width:12px}
+
+/* ---------- demand calendar ---------- */
+.cal{display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px; margin-top:12px}
+.calday{
+  flex:0 0 auto; min-width:108px; padding:11px 12px;
+  border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface);
+  transition:border-color var(--t), transform var(--t) var(--ease), box-shadow var(--t);
+}
+.calday:hover{transform:translateY(-2px); border-color:var(--lavender); box-shadow:var(--shadow-sm)}
+.calday b{display:block; font-size:12px; font-weight:600}
+.calday span{display:block; margin-top:3px; font-size:10.5px; line-height:1.45; color:var(--muted)}
+.calday.hi{background:linear-gradient(180deg,var(--lavender-soft),var(--surface)); border-color:var(--lavender)}
+
+/* ---------- banners & footnote ---------- */
+.banner{
+  display:flex; align-items:flex-start; gap:10px;
+  padding:12px 14px; border-radius:var(--r);
+  border:1px solid var(--info-line); background:var(--info-bg); color:var(--info);
+  font-size:12px; line-height:1.6;
+}
+.banner svg{width:16px; height:16px; flex:0 0 auto; margin-top:2px; opacity:.85}
+.banner strong{font-weight:600}
+.banner.amber{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn)}
+.banner.green{background:var(--good-bg); border-color:var(--good-line); color:var(--good)}
+.banner.green:not([hidden]){animation:popIn .45s var(--ease-out)}
+.footnote{
+  margin-top:26px; padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:11px; line-height:1.75; color:var(--muted); letter-spacing:.01em;
+}
+.footnote strong{color:var(--ink2); font-weight:600}
+
+/* ---------- view transitions ---------- */
+.view{display:none}
+.view.active{display:block; animation:viewFade .3s var(--ease) backwards}
+.view.active > *{animation:riseIn .55s var(--ease-out) backwards}
+.view.active > *:nth-child(2){animation-delay:.05s}
+.view.active > *:nth-child(3){animation-delay:.1s}
+.view.active > *:nth-child(4){animation-delay:.15s}
+.view.active > *:nth-child(5){animation-delay:.2s}
+.view.active > *:nth-child(6){animation-delay:.25s}
+
+/* ---------- profile ---------- */
+.pcover{
+  position:relative; overflow:hidden;
+  border:1px solid var(--line); border-radius:var(--r-lg);
+  background:var(--surface); box-shadow:var(--shadow-sm);
+}
+.pcover-bg{
+  height:96px; border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(90deg, rgba(243,246,247,.06) 1px, transparent 1px) 0 0/26px 26px,
+    linear-gradient(0deg, rgba(243,246,247,.06) 1px, transparent 1px) 0 0/26px 26px,
+    radial-gradient(420px 180px at 10% -30%, rgba(220,241,238,.5), transparent 72%),
+    radial-gradient(360px 200px at 94% 130%, rgba(143,214,206,.45), transparent 72%),
+    linear-gradient(110deg, #142c38, #1b3a46 55%, #142c38);
+}
+.pcover-art{
+  position:absolute; right:24px; top:8px; width:210px; height:auto;
+  pointer-events:none; opacity:.95;
+}
+.pcover-body{
+  position:relative; display:flex; align-items:flex-end;
+  gap:16px; flex-wrap:wrap; padding:0 22px; margin-top:-34px;
+}
+.pavatar{
+  width:76px; height:76px; flex:0 0 auto; display:grid; place-items:center;
+  border-radius:20px; border:4px solid var(--surface);
+  background:linear-gradient(145deg, var(--peach-strong), var(--plum));
+  color:#f3f6f7; font-family:var(--font); font-size:24px; font-weight:700;
+  box-shadow:0 16px 30px -18px rgba(14,111,106,.9);
+}
+.pident{padding-bottom:14px}
+.pident h3{font-size:21px; font-weight:600; letter-spacing:-.02em}
+.pident .small{margin-top:2px; color:var(--muted)}
+.ptabs{
+  display:flex; gap:2px; margin-top:14px;
+  border-bottom:1px solid var(--line); overflow-x:auto;
+  scrollbar-width:none;
+}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{
+  position:relative; padding:10px 14px; border:0; background:none;
+  font-family:inherit; font-size:12px; font-weight:600;
+  color:var(--muted); cursor:pointer; white-space:nowrap;
+  transition:color var(--t-fast);
+}
+.ptabs button::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:-1px; height:2px;
+  border-radius:2px; background:linear-gradient(90deg, var(--peach-strong), var(--plum));
+  transform:scaleX(0); transform-origin:left; transition:transform var(--t) var(--ease);
+}
+.ptabs button:hover{color:var(--text)}
+.ptabs button.active{color:var(--plum)}
+:root[data-theme="dark"] .ptabs button.active{color:var(--peach-strong)}
+.ptabs button.active::after{transform:scaleX(1)}
+.ptab{animation:riseIn .42s var(--ease-out) backwards}
+.prefrow{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:13px 0;
+  border-bottom:1px dashed var(--hairline); cursor:default;
+}
+.prefrow:last-of-type{border-bottom:0}
+.prefrow strong{display:block; font-size:12.5px; font-weight:600; color:var(--text)}
+.switch{
+  position:relative; flex:0 0 auto; width:40px; height:22px; padding:0; margin:0;
+  -webkit-appearance:none; appearance:none;
+  border:1px solid var(--line-strong); border-radius:var(--r-pill);
+  background:var(--subtle-2); cursor:pointer;
+  transition:background var(--t), border-color var(--t);
+}
+.switch::after{
+  content:""; position:absolute; top:2px; left:2px;
+  width:16px; height:16px; border-radius:50%; background:#ffffff;
+  box-shadow:0 1px 3px rgba(23,45,55,.25);
+  transition:transform var(--t) var(--ease);
+}
+.switch:checked{
+  background:linear-gradient(135deg, var(--peach-strong), var(--plum));
+  border-color:transparent;
+}
+:root[data-theme="dark"] .switch:checked{background:linear-gradient(135deg,#7fe3d6,#28a77d)}
+.switch:checked::after{transform:translateX(18px)}
+
+/* ---------- auth / role gate ---------- */
+.authscreen{
+  position:fixed; inset:0; z-index:80; overflow-y:auto;
+  overscroll-behavior:contain; min-height:100vh; color:#f3f6f7;
+  background:
+    radial-gradient(900px 520px at 84% -12%, rgba(143,214,206,.42), transparent 62%),
+    radial-gradient(700px 480px at 2% 4%, rgba(143,214,206,.38), transparent 62%),
+    linear-gradient(170deg, #142c38 0%, #1b3a46 34%, #2e7c7a 64%, #f3f6f7 100%);
+  transition:background var(--t) var(--ease);
+}
+:root[data-theme="dark"] .authscreen{
+  background:
+    radial-gradient(900px 520px at 84% -12%, rgba(147,227,210,.24), transparent 62%),
+    radial-gradient(700px 480px at 2% 4%, rgba(72,199,185,.18), transparent 62%),
+    linear-gradient(170deg, #0f2430 0%, #0f2430 40%, #113039 70%, #0c1821 100%);
+}
+.rs-scene{
+  position:absolute; top:0; left:0; width:100%; height:min(52vh,420px);
+  pointer-events:none; opacity:.98;
+  object-fit:cover; object-position:center 44%;
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+}
+/* scrim keeps the welcome header legible over the scene photo */
+.authscreen::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:min(56vh,460px);
+  z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(6,22,29,.74) 0%, rgba(9,30,37,.34) 54%, transparent 100%);
+}
+:root[data-theme="dark"] .rs-scene{filter:brightness(.64) saturate(.9)}
+:root[data-theme="dark"] .rs-panel{box-shadow:0 -18px 60px -30px rgba(7,14,13,.8), 0 34px 70px -50px rgba(7,14,13,.9)}
+.rs-head{
+  position:relative; z-index:4; max-width:1180px; margin:0 auto;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+  padding:20px 22px 0;
+}
+.rs-brand{display:flex; align-items:center; gap:11px}
+.rs-mark{
+  width:44px; height:44px; flex:0 0 auto; border-radius:13px;
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.6), 0 0 0 1px rgba(220,241,238,.32);
+  filter:drop-shadow(0 6px 16px rgba(143,214,206,.4));
+}
+.rs-brand strong{
+  display:block; font-family:var(--font); font-size:21px; font-weight:600;
+  letter-spacing:-.01em; line-height:1.15; color:#f3f6f7;
+}
+.rs-tag{display:block; margin-top:3px; font-size:10px; letter-spacing:.04em; color:rgba(237,245,245,.8)}
+.rs-tools{display:flex; align-items:center; gap:10px}
+.rs-round{
+  width:42px; height:42px; padding:0; border-radius:50%;
+  display:grid; place-items:center; cursor:pointer;
+  background:rgba(243,246,247,.12); border:1px solid rgba(220,241,238,.32);
+  color:#f0f9f9;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  transition:background var(--t-fast), transform var(--t-fast) var(--ease), border-color var(--t-fast);
+}
+.rs-round svg{width:19px; height:19px}
+.rs-round:hover{background:rgba(243,246,247,.22); transform:translateY(-1px)}
+.rs-round .i-sun{display:none}
+:root[data-theme="dark"] .rs-round .i-sun{display:block}
+:root[data-theme="dark"] .rs-round .i-moon{display:none}
+.rs-lang{
+  padding:3px; border-radius:var(--r-pill);
+  background:rgba(243,246,247,.12); border:1px solid rgba(220,241,238,.3);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.rs-lang button{
+  padding:6px 13px; font-size:10.5px; font-weight:600;
+  color:rgba(240,249,249,.85); border-radius:var(--r-pill);
+}
+.rs-lang button.active{background:#f3f6f7; color:var(--plum-deep)}
+.rs-body{
+  position:relative; z-index:3; max-width:860px; margin:0 auto;
+  padding:0 14px calc(32px + env(safe-area-inset-bottom));
+}
+.rs-panel{
+  position:relative; overflow:hidden;
+  margin-top:clamp(170px, 36vh, 320px); padding:24px 24px 26px;
+  border-radius:var(--r-xl); color:var(--text);
+  background:var(--panel); border:1px solid var(--line);
+  box-shadow:0 -20px 60px -30px rgba(20,44,56,.5), 0 34px 70px -50px rgba(20,44,56,.45);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  animation:panelIn .55s var(--ease-out) backwards;
+}
+.rs-panel-art{
+  position:absolute; right:-24px; bottom:-14px; width:280px; height:auto;
+  opacity:.09; pointer-events:none;
+}
+:root[data-theme="dark"] .rs-panel-art{opacity:.11}
+.rs-panel h1{font-size:28px; font-weight:600; letter-spacing:-.03em; line-height:1.2; color:var(--text); position:relative}
+.rs-lead{margin-top:8px; max-width:56ch; font-size:13px; line-height:1.7; color:var(--muted); position:relative}
+.rs-glabel{
+  margin-top:18px; margin-bottom:2px;
+  font-family:var(--mono); font-size:8px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--muted);
+}
+.rs-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-top:10px; max-width:470px}
+.rtile{
+  display:flex; flex-direction:column; align-items:center; gap:9px;
+  padding:18px 10px 14px; border-radius:var(--r-md);
+  border:1px solid var(--line-strong); background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  color:var(--text); font-family:inherit; font-size:12.5px; font-weight:600;
+  text-align:center; cursor:pointer;
+  transition:transform var(--t) var(--ease), border-color var(--t), box-shadow var(--t), background var(--t);
+}
+.rtile svg{
+  width:26px; height:26px; color:var(--plum);
+  transition:transform var(--t) var(--ease), color var(--t);
+}
+.rtile span{display:block; line-height:1.3}
+.rtile small{
+  display:block; margin-top:4px;
+  font-family:var(--mono); font-size:8px; font-weight:400;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+}
+.rtile:hover{
+  transform:translateY(-3px); border-color:var(--lavender);
+  background:linear-gradient(180deg,var(--surface),var(--subtle));
+  box-shadow:0 18px 34px -24px rgba(14,111,106,.5);
+}
+:root[data-theme="dark"] .rtile svg{color:var(--peach-strong)}
+.rtile:hover svg{transform:scale(1.07); color:var(--plum)}
+.rs-note{margin-top:20px; font-size:10px; line-height:1.7; letter-spacing:.01em; color:var(--muted)}
+.rs-cardpanel{max-width:560px; margin-left:auto; margin-right:auto; margin-top:clamp(160px, 36vh, 320px)}
+.rs-stephead{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:4px}
+.rs-cardpanel h2{font-size:23px; font-weight:600; letter-spacing:-.02em; color:var(--text)}
+.rs-cardpanel .lead{margin-top:4px; font-size:12.5px; color:var(--muted)}
+.rs-back{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:0; border:0; background:none;
+  font-family:inherit; font-size:11.5px; font-weight:600;
+  color:var(--plum); cursor:pointer;
+  transition:gap var(--t-fast), color var(--t-fast);
+}
+:root[data-theme="dark"] .rs-back{color:var(--peach-strong)}
+.rs-back svg{width:15px; height:15px}
+.rs-back:hover{gap:7px; color:var(--text)}
+
+/* auth forms */
+.authtabs{
+  display:grid; grid-template-columns:1fr 1fr; gap:4px;
+  margin:16px 0; padding:4px;
+  border:1px solid var(--line); border-radius:var(--r-sm); background:var(--subtle);
+}
+.authtabs button{
+  padding:8px 10px; border:0; border-radius:8px; background:transparent;
+  font-family:inherit; font-size:12px; font-weight:600; color:var(--muted);
+  cursor:pointer;
+  transition:background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+}
+.authtabs button:hover{color:var(--text)}
+.authtabs button.active{background:var(--surface); color:var(--plum); box-shadow:var(--shadow-xs)}
+:root[data-theme="dark"] .authtabs button.active{color:var(--peach-strong)}
+.authform{display:flex; flex-direction:column; gap:12px}
+.authform .row2, .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.authrow{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);
+}
+.check{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; line-height:1.4; color:var(--ink2); cursor:pointer}
+.check input{width:auto; margin:0; padding:0; accent-color:var(--plum); box-shadow:none}
+.linkbtn{
+  padding:0; border:0; background:none;
+  font-family:inherit; font-size:11.5px; font-weight:600;
+  color:var(--plum); cursor:pointer;
+  text-decoration:underline; text-underline-offset:3px;
+  text-decoration-thickness:1px; text-decoration-color:rgba(14,111,106,.4);
+  transition:color var(--t-fast);
+}
+:root[data-theme="dark"] .linkbtn{color:var(--peach-strong); text-decoration-color:rgba(229,247,246,.45)}
+.linkbtn:hover{color:var(--text)}
+.autherr{
+  margin-top:2px; padding:9px 11px; border-radius:var(--r-sm);
+  border:1px solid var(--bad-line); background:var(--bad-bg); color:var(--bad);
+  font-size:11.5px; line-height:1.55;
+}
+.authnote{
+  margin-top:14px; padding:10px 11px; border-radius:var(--r-sm);
+  border:1px solid var(--line); background:var(--surface-2); color:var(--muted);
+  font-size:10.5px; line-height:1.65;
+}
+.authtiny{margin-top:8px; text-align:center; font-size:10px; line-height:1.5; color:var(--muted)}
+.rolepick{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.roleopt{
+  display:flex; align-items:flex-start; gap:8px;
+  padding:9px 10px; border:1px solid var(--line-strong); border-radius:var(--r-sm);
+  background:var(--surface-2); color:var(--ink2);
+  font-size:11.5px; line-height:1.35; cursor:pointer;
+  transition:border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+}
+.roleopt input{width:auto; flex:0 0 auto; margin:2px 0 0; padding:0; accent-color:var(--plum); box-shadow:none}
+.roleopt b{display:block; font-size:12px; font-weight:600; color:var(--text)}
+.roleopt small{
+  display:block; font-family:var(--mono); font-size:8px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+}
+.roleopt.on{border-color:var(--lavender); background:var(--subtle); box-shadow:inset 0 0 0 1px rgba(143,214,206,.45)}
+html[lang="en"] .rtile small{display:none}
+
+/* ---------- mobile tab bar ---------- */
+.bottomnav{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1280px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1180px){
+  .app{grid-template-columns:86px minmax(0,1fr)}
+  .sidebar{padding:18px 12px}
+  .brand{justify-content:center; padding-bottom:14px; margin-bottom:8px}
+  .brand > div{display:none}
+  .navlabel{display:none}
+  #navlist{margin-top:4px}
+  .navbtn{justify-content:center; padding:11px 8px}
+  .navbtn span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .sidebar-foot{display:none}
+  main{padding:22px 26px 64px}
+  .hero > .hero-art-wrap{opacity:.7}
+}
+@media (max-width:1120px){
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero > .hero-art-wrap{display:none}
+}
+@media (max-width:900px){
+  .app{display:block}
+  .sidebar{display:none}
+  main{padding:16px 15px calc(102px + env(safe-area-inset-bottom))}
+  .topbar{
+    position:static; padding:0 0 14px; margin-bottom:16px;
+    background:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .topbar h2{font-size:20px}
+  .topbar .row{width:100%; justify-content:space-between; margin-top:10px; gap:8px}
+  .topbar .shopbox{flex:1 1 auto; min-width:0}
+  .shopbox strong{max-width:46vw}
+  .shopbox .rolechip{display:none}
+  .g2,.g3,.g4,.g2e{grid-template-columns:minmax(0,1fr)}
+  .grid{gap:13px}
+  .stack{gap:13px}
+  .hero{padding:22px 20px; border-radius:var(--r-lg); gap:16px}
+  .hero h1{font-size:23px}
+  .hero .score{width:100%; justify-content:space-between; padding:12px 16px}
+  .hero .score b{font-size:26px}
+  .card{padding:16px; border-radius:var(--r-md)}
+  .kpi{padding:16px}
+  .kpi .val{font-size:23px}
+  .kpi:hover{transform:none}
+  .action{padding:12px 13px}
+  .action:hover{transform:none}
+  .chat{height:min(520px,66vh)}
+  .pcover-body{padding:0 16px; margin-top:-28px}
+  .pavatar{width:64px; height:64px; border-radius:16px; font-size:20px}
+  .pident h3{font-size:18px}
+  .pident{padding-bottom:12px}
+  .expiry{padding:14px}
+  .footnote{margin-top:20px; padding-top:14px}
+  .rs-head{padding:16px 16px 0}
+  .rs-body{padding:0 12px calc(26px + env(safe-area-inset-bottom))}
+  .rs-panel{margin-top:clamp(150px, 34vh, 300px); padding:22px 18px 24px; border-radius:22px}
+  .rs-panel h1{font-size:26px}
+  .rs-cardpanel{margin-top:clamp(130px, 30vh, 260px)}
+  .rs-brand strong{font-size:19px}
+  .rs-mark{width:38px; height:38px}
+  .rs-round{width:38px; height:38px}
+  .rs-lang button{padding:5px 11px; font-size:10px}
+  .rs-panel-art{display:none}
+  .pcover-art{display:none}
+  .bottomnav{
+    position:fixed; left:10px; right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom)); z-index:45;
+    display:flex; gap:2px; padding:7px 6px; overflow-x:auto;
+    border-radius:18px; border:1px solid var(--line);
+    background:var(--float);
+    -webkit-backdrop-filter:blur(18px) saturate(1.3);
+    backdrop-filter:blur(18px) saturate(1.3);
+    box-shadow:0 18px 44px -26px rgba(20,44,56,.5);
+    scrollbar-width:none;
+  }
+  .bottomnav::-webkit-scrollbar{display:none}
+  .bottomnav button{
+    position:relative; flex:1 1 0; min-width:44px;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:6px 4px; border:0; border-radius:12px; background:none;
+    color:var(--muted); font-family:inherit; font-size:8.5px; font-weight:600;
+    cursor:pointer; transition:color var(--t-fast), background var(--t-fast);
+  }
+  .bottomnav svg{width:18px; height:18px}
+  .bottomnav button.active{color:var(--plum); background:var(--subtle)}
+  :root[data-theme="dark"] .bottomnav button.active{color:var(--peach-strong)}
+}
+@media (max-width:560px){
+  .topbar .row{gap:7px}
+  .topbar .langswitch{order:3}
+  #logoutBtn{order:4}
+  .topbar .shopbox{order:1; flex-basis:100%}
+  .themebtn{order:2; margin-right:auto}
+  .shopbox strong{max-width:56vw}
+  .hero .eyebrow{font-size:8px; letter-spacing:.2em}
+  .hero h1{font-size:21px}
+  .barc em{display:none}
+  .bars{height:112px; gap:7px}
+  .rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rs-panel h1{font-size:23px}
+  .rs-lead{font-size:12.5px}
+  .rolepick{grid-template-columns:1fr}
+  .authform .row2, .row2{grid-template-columns:1fr}
+  .chathead .chip{display:none}
+  .msg{max-width:92%}
+}
+
+/* ---------- motion ---------- */
+@keyframes riseIn{
+  from{opacity:0; transform:translateY(12px)}
+  to{opacity:1; transform:none}
+}
+@keyframes viewFade{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes panelIn{
+  from{opacity:0; transform:translateY(18px) scale(.985)}
+  to{opacity:1; transform:none}
+}
+@keyframes msgIn{
+  from{opacity:0; transform:translateY(6px)}
+  to{opacity:1; transform:none}
+}
+@keyframes popIn{
+  0%{opacity:0; transform:scale(.97)}
+  60%{opacity:1; transform:scale(1.005)}
+  100%{opacity:1; transform:none}
+}
+@keyframes barGrow{
+  from{transform:scaleY(.02)}
+  to{transform:scaleY(1)}
+}
+@keyframes meterGrow{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@keyframes sheen{
+  0%{transform:translateX(-100%)}
+  55%, 100%{transform:translateX(100%)}
+}
+@keyframes scanSweep{
+  0%{transform:translateX(-110%)}
+  45%, 100%{transform:translateX(120%)}
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(143,214,206,.5)}
+  70%{box-shadow:0 0 0 7px rgba(143,214,206,0)}
+  100%{box-shadow:0 0 0 0 rgba(143,214,206,0)}
+}
+@keyframes float{
+  0%, 100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(-10px,14px,0)}
+}
+@keyframes skeleton{
+  0%, 100%{opacity:.45}
+  50%{opacity:1}
+}
+
+/* ============================================================================
+   v3 refinements · layered light theme, ambient motion, premium micro-detail
+   ========================================================================== */
+
+/* ---------- ambient atmosphere ---------- */
+.bgart{overflow:hidden}
+.bgart::before{
+  content:""; position:absolute; inset:-24%;
+  background:
+    radial-gradient(560px 420px at 22% 18%, rgba(143,214,206,.42), transparent 64%),
+    radial-gradient(460px 360px at 82% 32%, rgba(168,227,216,.38), transparent 66%),
+    radial-gradient(520px 400px at 58% 88%, rgba(220,241,238,.5), transparent 68%);
+  filter:blur(6px);
+  animation:drift 36s var(--ease) infinite alternate;
+  will-change:transform;
+}
+:root[data-theme="dark"] .bgart::before{
+  background:
+    radial-gradient(560px 420px at 22% 18%, rgba(72,199,185,.15), transparent 64%),
+    radial-gradient(460px 360px at 82% 32%, rgba(147,227,210,.10), transparent 66%),
+    radial-gradient(520px 400px at 58% 88%, rgba(111,216,204,.13), transparent 68%);
+  filter:blur(10px);
+}
+
+/* ---------- layered card surfaces ---------- */
+.card{
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(220,241,238,.55), transparent 48%),
+    var(--surface);
+  box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.8);
+}
+:root[data-theme="dark"] .card{
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(111,216,204,.07), transparent 48%),
+    var(--surface);
+  box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.card:hover{box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.8)}
+
+/* ---------- analytics canvas ---------- */
+.bars{position:relative; isolation:isolate}
+.bars::before{
+  content:""; position:absolute; inset:0 -4px 18px; z-index:-1; border-radius:12px;
+  background:linear-gradient(180deg, rgba(143,214,206,.20), rgba(168,227,216,.05) 70%, transparent);
+  pointer-events:none;
+}
+:root[data-theme="dark"] .bars::before{
+  background:linear-gradient(180deg, rgba(72,199,185,.12), rgba(147,227,210,.03) 70%, transparent);
+}
+.barc i{transition:height .5s var(--ease-out), filter var(--t-fast), transform var(--t-fast) var(--ease)}
+
+/* ---------- navigation indicator ---------- */
+.navbtn.active::before{
+  content:""; position:absolute; left:-1px; top:11px; bottom:11px; width:3px;
+  border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg, var(--peri), var(--ice));
+  animation:indicatorIn .4s var(--ease-out) backwards;
+}
+
+/* ---------- AI signature ---------- */
+.chathead .mark{position:relative}
+.chathead .mark::after{
+  content:""; position:absolute; inset:-5px; border-radius:14px;
+  border:1px solid rgba(143,214,206,.55);
+  animation:aiRing 3.8s var(--ease) infinite;
+  pointer-events:none;
+}
+:root[data-theme="dark"] .chathead .mark::after{border-color:rgba(147,227,210,.4)}
+.hero .score{position:relative; overflow:hidden}
+.hero .score::before{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(105deg, transparent 30%, rgba(255,255,255,.16) 48%, transparent 66%);
+  transform:translateX(-120%);
+  animation:shimmerSweep 7s var(--ease) infinite;
+  pointer-events:none;
+}
+
+/* ---------- interactive depth ---------- */
+.hero > .hero-art-wrap{transition:transform .6s var(--ease-out)}
+.hero:hover > .hero-art-wrap{transform:translate3d(-6px,-4px,0) scale(1.015)}
+.btn.primary{position:relative}
+.btn.primary::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(105deg, transparent 32%, rgba(255,255,255,.32) 50%, transparent 68%);
+  transform:translateX(-130%);
+  transition:transform .7s var(--ease);
+  pointer-events:none;
+}
+.btn.primary:hover::after{transform:translateX(130%)}
+.kpi:hover{box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.85)}
+:root[data-theme="dark"] .kpi:hover{box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.05)}
+
+/* ---------- typography polish ---------- */
+h1,h2,h3{text-wrap:balance}
+.card h3{letter-spacing:-.012em}
+.kpi .val{letter-spacing:-.035em}
+.hero p{max-width:58ch}
+.footnote{letter-spacing:.005em}
+
+/* ---------- theme cross-fade ---------- */
+.authscreen,.sidebar,.topbar,.rs-panel,.tablewrap,.chat,.bottomnav{
+  transition:background-color var(--t) var(--ease), background var(--t) var(--ease),
+             border-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+
+/* ---------- motion ---------- */
+@keyframes drift{
+  0%{transform:translate3d(-1.5%,-1%,0) scale(1)}
+  50%{transform:translate3d(1.5%,1.5%,0) scale(1.03)}
+  100%{transform:translate3d(-.5%,1%,0) scale(1.01)}
+}
+@keyframes indicatorIn{
+  from{transform:scaleY(.2); opacity:0}
+  to{transform:scaleY(1); opacity:1}
+}
+@keyframes aiRing{
+  0%{transform:scale(.94); opacity:.75}
+  55%{transform:scale(1.14); opacity:0}
+  100%{transform:scale(.94); opacity:0}
+}
+@keyframes shimmerSweep{
+  0%{transform:translateX(-120%)}
+  35%, 100%{transform:translateX(130%)}
+}
+
+/* ============================================================================
+   v4 · living retail ecosystem
+   A composed hero stage (shop scene + floating retail props + a glass insight
+   card), a floating welcome scene, and the motion that drives them. Every layer
+   is a separate SVG symbol from the RetailMind illustration sprite, so the whole
+   composition stays in the brand palette in both themes.
+   ========================================================================== */
+
+/* ---------- hero: copy column + illustrated stage ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(268px, clamp(296px, 33%, 408px));
+  align-items:center;
+  gap:clamp(16px, 2.4vw, 30px);
+}
+.hero-copy{
+  position:relative; z-index:2; min-width:0;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:22px; flex-wrap:wrap;
+}
+.hero-text{flex:1 1 300px; min-width:0}
+.hero-stage{
+  position:relative; z-index:1; min-width:0; isolation:isolate;
+  height:clamp(174px, 15.4vw, 206px);
+}
+.stage-halo{
+  position:absolute; left:2px; right:-16px; bottom:-22px; height:132px; z-index:-1;
+  background:radial-gradient(58% 100% at 62% 100%, rgba(143,214,206,.36), rgba(168,227,216,.12) 54%, transparent 74%);
+  filter:blur(3px);
+  animation:glowPulse 9.5s var(--ease) infinite;
+}
+.hero-stage::after{
+  content:""; position:absolute; inset:-6px -12px; z-index:2; pointer-events:none;
+  background:linear-gradient(101deg, transparent 36%, rgba(220,241,238,.13) 49%, transparent 62%);
+  transform:translateX(-130%);
+  animation:stageSweep 11s var(--ease) infinite 1.2s;
+}
+.stage-scene{
+  position:absolute; right:-12px; bottom:-10px;
+  width:min(288px, 87%); aspect-ratio:320 / 220;
+}
+.stage-main{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; border-radius:18px;
+  border:1px solid rgba(220,241,238,.14);
+  filter:drop-shadow(0 18px 30px rgba(6,16,22,.66));
+  animation:stageBob 12.5s var(--ease) infinite;
+  transform-origin:center bottom;
+  transition:filter .6s var(--ease);
+}
+.hero:hover .stage-main{filter:drop-shadow(0 24px 40px rgba(6,16,22,.8)) brightness(1.07)}
+.stage-float{
+  position:absolute; display:block; z-index:3;
+  filter:drop-shadow(0 10px 15px rgba(13,24,23,.42));
+  will-change:transform;
+}
+.stage-float svg{display:block; width:100%; height:auto}
+.f-bag{left:1%; top:54%; width:14.5%; animation:wfFloat 8.2s var(--ease) infinite}
+.f-cart{left:78.5%; top:36%; width:20%; animation:wfFloatX 10.4s var(--ease) infinite .7s}
+.f-tag{left:45%; top:5%; width:10.5%; animation:wfTag 13s var(--ease) infinite 1.6s}
+.f-box{left:32%; top:54%; width:11%; animation:wfFloat 7.6s var(--ease) infinite 1.1s}
+.stage-note{
+  position:absolute; left:-9%; top:-2%; z-index:4;
+  display:flex; align-items:center; gap:8px;
+  padding:7px 11px 7px 7px; border-radius:12px;
+  background:rgba(33,53,52,.6);
+  border:1px solid rgba(220,241,238,.26);
+  box-shadow:0 16px 34px -20px rgba(10,18,18,.95), inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  animation:wfFloat 10.8s var(--ease) infinite .3s;
+}
+.stage-note svg{width:44px; height:18px; opacity:.95}
+.stage-note b{display:block; font-size:12.5px; font-weight:700; line-height:1.1; letter-spacing:-.01em; color:#e6f2f1}
+.stage-note small{display:block; margin-top:3px; font-family:var(--mono); font-size:6.5px; letter-spacing:.13em; text-transform:uppercase; color:#a3c9cc}
+
+/* ---------- welcome scene: floating retail props ---------- */
+.welcome-floats{position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden}
+.wf{position:absolute; display:block; will-change:transform}
+.wf svg{display:block; width:100%; height:auto}
+.wf-bag{
+  left:46.5%; top:clamp(150px, 19vh, 176px); width:clamp(38px, 3.4vw, 56px);
+  filter:drop-shadow(0 18px 26px rgba(13,23,23,.5));
+  animation:wfFloat 8.4s var(--ease) infinite;
+}
+.wf-cart{
+  left:55.5%; top:clamp(96px, 12vh, 118px); width:clamp(46px, 4.2vw, 68px);
+  filter:drop-shadow(0 18px 26px rgba(13,23,23,.5));
+  animation:wfFloatX 10.6s var(--ease) infinite .8s;
+}
+.wf-box{
+  left:63.5%; top:clamp(178px, 22vh, 206px); width:clamp(28px, 2.6vw, 42px);
+  filter:drop-shadow(0 16px 24px rgba(13,23,23,.48));
+  animation:wfFloat 7.6s var(--ease) infinite 1.4s;
+}
+.wf-tag{
+  left:70.5%; top:clamp(84px, 10vh, 104px); width:clamp(26px, 2.4vw, 38px);
+  filter:drop-shadow(0 16px 24px rgba(13,23,23,.48));
+  animation:wfTag 13s var(--ease) infinite 2s;
+}
+.wf-note{
+  display:flex; align-items:center; gap:9px;
+  padding:9px 13px 9px 9px; border-radius:14px;
+  background:rgba(35,56,55,.5);
+  border:1px solid rgba(220,241,238,.26);
+  box-shadow:0 24px 44px -28px rgba(9,18,17,.95), inset 0 1px 0 rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  color:#ebf6f5;
+}
+.wf-note b{display:block; font-size:13.5px; font-weight:700; line-height:1.1; letter-spacing:-.01em}
+.wf-note small{display:block; margin-top:3px; font-family:var(--mono); font-size:7px; letter-spacing:.14em; text-transform:uppercase; color:#b0d2d5}
+.wf-note .dot{
+  width:7px; height:7px; border-radius:50%; flex:0 0 auto;
+  background:var(--ice); box-shadow:0 0 0 4px rgba(168,227,216,.16);
+  animation:pulse 2.8s var(--ease) infinite;
+}
+.wf-note .spark{width:54px; height:22px; flex:0 0 auto; opacity:.95}
+  .fn-sale{left:39.5%; top:clamp(100px, 13vh, 122px); animation:wfFloat 9.2s var(--ease) infinite}
+  .fn-ai{right:3.8%; top:clamp(146px, 18vh, 172px); animation:wfFloatX 11.4s var(--ease) infinite .5s}
+
+/* ---------- motion ---------- */
+@keyframes wfFloat{
+  0%, 100%{transform:translate3d(0, 3px, 0) rotate(-2.2deg)}
+  50%{transform:translate3d(0, -11px, 0) rotate(2deg)}
+}
+@keyframes wfFloatX{
+  0%, 100%{transform:translate3d(-5px, 2px, 0) rotate(2.4deg)}
+  50%{transform:translate3d(7px, -9px, 0) rotate(-2.4deg)}
+}
+@keyframes wfTag{
+  0%, 66%, 100%{opacity:0; transform:translate3d(0, -7px, 0) scale(.82) rotate(-10deg)}
+  74%, 90%{opacity:1; transform:translate3d(0, 0, 0) scale(1) rotate(-5deg)}
+}
+@keyframes stageBob{
+  0%, 100%{transform:translate3d(0, 2px, 0) scale(1)}
+  50%{transform:translate3d(0, -5px, 0) scale(1.012)}
+}
+@keyframes glowPulse{
+  0%, 100%{opacity:.55; transform:scale(1)}
+  50%{opacity:.92; transform:scale(1.05)}
+}
+@keyframes stageSweep{
+  0%{transform:translateX(-130%)}
+  58%, 100%{transform:translateX(130%)}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1200px){
+  .wf-tag{display:none}
+  .fn-ai{right:2.6%; top:150px}
+  .fn-sale{left:43%; top:104px}
+  .wf-cart{left:57%; top:100px}
+  .wf-bag{left:49%; top:152px}
+  .wf-box{left:65%; top:184px}
+}
+@media (max-width:1120px){
+  .hero{grid-template-columns:minmax(0, 1fr)}
+  .hero-stage{display:none}
+  .wf-cart, .wf-box{opacity:.8}
+}
+@media (max-width:900px){
+  .welcome-floats{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfede8"/><stop offset="1" stop-color="#0e6f6a"/>
+  </linearGradient>
+  <symbol id="rmMark" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+    <path d="M11.6 20.4h24.8l-2.7 13.4a3.1 3.1 0 0 1-3 2.5H17.3a3.1 3.1 0 0 1-3-2.5Z"
+          fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M18.4 20.4a5.6 5.6 0 0 1 11.2 0" fill="none" stroke="#ffffff"
+          stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M27.4 13.6c4.6-.7 7.6-3.9 7.6-8.4-4.7 0-7.7 3-7.7 6.8Z" fill="#f2f8f8"/>
+    <circle cx="19.2" cy="27.4" r="1.7" fill="#f2f8f8"/>
+    <circle cx="24" cy="27.4" r="1.7" fill="#f2f8f8"/>
+    <circle cx="28.8" cy="27.4" r="1.7" fill="#f2f8f8"/>
+  </symbol>
+  <symbol id="rsScene" viewBox="0 0 1200 420">
+    <defs>
+      <linearGradient id="rsHillFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cbe9e7"/><stop offset="1" stop-color="#63d2c3"/>
+      </linearGradient>
+      <linearGradient id="rsHillMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1fa096"/><stop offset="1" stop-color="#0e6f6a"/>
+      </linearGradient>
+      <linearGradient id="rsField" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b3a46"/><stop offset="1" stop-color="#142c38"/>
+      </linearGradient>
+    </defs>
+    
+    <path d="M0 252c160-48 260-14 380-24 140-12 220-50 340-30 120 20 220 54 330 42 80-9 130-24 150-32v212H0Z" fill="url(#rsHillFar)" opacity=".92"/>
+    <path d="M0 302c120-38 240-12 360-18 140-8 220-38 340-20 140 21 240 44 360 34 70-6 120-16 140-20v142H0Z" fill="url(#rsHillMid)"/>
+    <path d="M0 348c200-24 420-4 640-8s380 14 560 6v74H0Z" fill="url(#rsField)"/>
+    <g opacity=".55" fill="#1b3a46">
+      <ellipse cx="120" cy="330" rx="42" ry="12"/><ellipse cx="1010" cy="330" rx="46" ry="13"/>
+      <ellipse cx="300" cy="340" rx="34" ry="10"/>
+    </g>
+    <g class="rs-store">
+      <rect x="770" y="250" width="200" height="98" rx="7" fill="#16323d"/>
+      <path d="M760 250 870 204l110 46Z" fill="#138a83"/>
+      <path d="M772 266h196l-9 26H781Z" fill="#f3f6f7"/>
+      <path d="M802 266l5 26m35-26 3 26m37-26-1 26m37-26-2 26" stroke="#138a83" stroke-width="7" opacity=".45"/>
+      <rect x="848" y="300" width="34" height="48" rx="3" fill="#12232e"/>
+      <rect x="851" y="303" width="28" height="33" rx="2" fill="#cfede8" opacity=".2"/>
+      <g fill="#0f2430" opacity=".92">
+        <circle cx="865" cy="316" r="4"/>
+        <path d="M858 323c0-4 3.1-6 7-6s7 2 7 6v10h-14z"/>
+      </g>
+      <rect x="790" y="300" width="44" height="26" rx="3" fill="#edf5f5" opacity=".92"/>
+      <rect x="898" y="300" width="44" height="26" rx="3" fill="#edf5f5" opacity=".92"/>
+      <path d="M812 300v26M790 313h44M920 300v26M898 313h44" stroke="#138a83" stroke-width="1.3" opacity=".3"/>
+      <rect x="900" y="266" width="76" height="14" rx="3" fill="#edf5f5" opacity=".5"/>
+      <rect x="778" y="336" width="48" height="26" rx="3" fill="#127a72"/>
+      <circle cx="790" cy="336" r="7" fill="#dcf1ee"/><circle cx="806" cy="335" r="7" fill="#2aa79e"/>
+      <circle cx="820" cy="337" r="6" fill="#dcf1ee"/>
+      <rect x="832" y="342" width="42" height="22" rx="3" fill="#0e6f6a"/>
+      <circle cx="843" cy="342" r="6" fill="#e4f1f0"/><circle cx="858" cy="341" r="6" fill="#e4f1f0"/>
+      <path d="M992 336h34l-4 22h-26z" fill="#138a83"/>
+      <path d="M992 336h34" stroke="#2e9e94" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M1009 334c-10-4-15-13-12-21 8 0 14 7 12 21z" fill="#63d2c3"/>
+      <path d="M1009 334c10-4 15-13 12-21-8 0-14 7-12 21z" fill="#48c7b9"/>
+      <path d="M1009 336v-22" stroke="#1fa096" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g>
+      <ellipse cx="642" cy="354" rx="30" ry="6" fill="#12232e" opacity=".26"/>
+      <path d="M626 354h36l-3-33h-30z" fill="#16323d"/>
+      <path d="M616 338q26-13 52 0l-4-34h-44z" fill="#f4f9f9"/>
+      <path d="M616 314q-9 12-5 24l13-3z" fill="#f4f9f9"/>
+      <circle cx="642" cy="292" r="14" fill="#0e6f6a"/>
+      <path d="M628 291c0-9 6-15 14-15s14 6 14 15z" fill="#1b3a46"/>
+      <path d="M666 313c8 6 11 13 12 19" stroke="#f4f9f9" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M672 334h27l-3 23h-21z" fill="#dcf1ee"/>
+      <path d="M679 334a7 7 0 0 1 14 0" stroke="#138a83" stroke-width="2.4" fill="none"/>
+      <path d="M677 344h18" stroke="#2e9e94" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </symbol>
+  <symbol id="illuCounter" viewBox="0 0 320 220">
+    <ellipse cx="160" cy="206" rx="142" ry="12" fill="#0b1f29" opacity=".45"/>
+    <g>
+      <rect x="26" y="34" width="152" height="106" rx="9" fill="#1b3a46"/>
+      <rect x="34" y="42" width="136" height="30" rx="4" fill="#f3f6f7" opacity=".13"/>
+      <rect x="34" y="78" width="136" height="30" rx="4" fill="#f3f6f7" opacity=".11"/>
+      <rect x="34" y="114" width="136" height="20" rx="4" fill="#f3f6f7" opacity=".09"/>
+      <g>
+        <rect x="42" y="50" width="11" height="18" rx="3" fill="#8fd6ce"/><rect x="57" y="54" width="10" height="14" rx="3" fill="#8fd6ce"/><rect x="71" y="48" width="14" height="20" rx="3" fill="#dcf1ee"/><rect x="89" y="52" width="9" height="16" rx="2" fill="#cfede9"/><rect x="102" y="49" width="12" height="19" rx="3" fill="#2e9e94"/><rect x="118" y="53" width="10" height="15" rx="2" fill="#8fd6ce"/><rect x="132" y="50" width="13" height="18" rx="3" fill="#e4f1f0"/><rect x="149" y="54" width="9" height="14" rx="2" fill="#8fd6ce"/>
+      </g>
+      <g>
+        <rect x="42" y="86" width="10" height="18" rx="3" fill="#8fd6ce"/><rect x="56" y="90" width="13" height="14" rx="3" fill="#dcf1ee"/><rect x="73" y="84" width="9" height="20" rx="2" fill="#cfede9"/><rect x="86" y="88" width="12" height="16" rx="3" fill="#8fd6ce"/><rect x="102" y="86" width="10" height="18" rx="2" fill="#f2f8f8" opacity=".9"/><rect x="116" y="90" width="13" height="14" rx="3" fill="#2e9e94"/><rect x="133" y="85" width="9" height="19" rx="2" fill="#8fd6ce"/><rect x="146" y="89" width="12" height="15" rx="3" fill="#dcf1ee"/>
+      </g>
+    </g>
+    <g>
+      <ellipse cx="230" cy="204" rx="42" ry="8" fill="#0b1f29" opacity=".4"/>
+      <path d="M206 148h48l6 54h-60z" fill="#138a83"/>
+      <path d="M209 148h42l-3 22h-36z" fill="#8fd6ce"/>
+      <rect x="214" y="118" width="32" height="34" rx="12" fill="#eadbc6"/>
+      <circle cx="230" cy="104" r="15" fill="#f4e7d6"/>
+      <path d="M215 102a15 15 0 0 1 30 0c0-11-6-17-15-17s-15 6-15 17z" fill="#1b3a46"/>
+      <circle cx="225" cy="105" r="1.6" fill="#1b3a46"/><circle cx="235" cy="105" r="1.6" fill="#1b3a46"/>
+      <path d="M226 111q4 3 8 0" stroke="#b08a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M210 128c-14 4-22 12-26 20" stroke="#eadbc6" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M176 146h26l-3 26h-20z" fill="#dcf1ee"/>
+      <path d="M180 146a9 9 0 0 1 18 0" stroke="#138a83" stroke-width="2.4" fill="none"/>
+      <path d="M182 156h14" stroke="#2e9e94" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g>
+      <ellipse cx="92" cy="206" rx="34" ry="7" fill="#0b1f29" opacity=".4"/>
+      <path d="M74 160h36l7 46H67z" fill="#8fd6ce"/>
+      <path d="M78 160h28l-2 16H80z" fill="#7fe3d6"/>
+      <rect x="82" y="132" width="24" height="30" rx="10" fill="#eadbc6"/>
+      <circle cx="94" cy="121" r="13" fill="#f4e7d6"/>
+      <path d="M81 120a13 13 0 0 1 26 0c2-12-4-20-13-20s-15 8-13 20z" fill="#16323d"/>
+      <circle cx="110" cy="112" r="6" fill="#16323d"/>
+      <circle cx="89" cy="122" r="1.5" fill="#1b3a46"/><circle cx="99" cy="122" r="1.5" fill="#1b3a46"/>
+      <path d="M90 127q4 3 8 0" stroke="#b08a6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M104 140c8 6 12 12 14 18" stroke="#eadbc6" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <rect x="112" y="158" width="20" height="22" rx="3" fill="#f3f6f7"/>
+      <path d="M116 164h12M116 170h9" stroke="#138a83" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g>
+      <rect x="118" y="160" width="150" height="46" rx="7" fill="#0e6f6a"/>
+      <rect x="114" y="152" width="158" height="12" rx="5" fill="#f2f8f8"/>
+      <rect x="130" y="170" width="42" height="26" rx="4" fill="#dcf1ee"/>
+      <rect x="138" y="178" width="26" height="4" rx="2" fill="#138a83"/>
+      <rect x="206" y="128" width="30" height="26" rx="4" fill="#142c38"/>
+      <rect x="210" y="132" width="22" height="12" rx="2" fill="#8fd6ce"/>
+      <circle cx="216" cy="149" r="2" fill="#8fd6ce"/><circle cx="223" cy="149" r="2" fill="#f3f6f7"/>
+    </g>
+    <g opacity=".9">
+      <path d="M46 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#dcf1ee"/>
+      <circle cx="66" cy="132" r="2.5" fill="#8fd6ce"/>
+    </g>
+  </symbol>
+  <symbol id="illuShelves" viewBox="0 0 260 200">
+    <rect x="16" y="10" width="228" height="180" rx="14" fill="#1b3a46"/>
+    <rect x="28" y="22" width="204" height="156" rx="9" fill="#f3f6f7" opacity=".1"/>
+    <g fill="#142c38" opacity=".55">
+      <rect x="30" y="68" width="200" height="6" rx="3"/>
+      <rect x="30" y="116" width="200" height="6" rx="3"/>
+      <rect x="30" y="164" width="200" height="6" rx="3"/>
+    </g>
+    <g>
+      <rect x="38" y="42" width="16" height="26" rx="4" fill="#8fd6ce"/><rect x="58" y="48" width="12" height="20" rx="3" fill="#8fd6ce"/><rect x="74" y="38" width="18" height="30" rx="4" fill="#dcf1ee"/><rect x="96" y="46" width="11" height="22" rx="3" fill="#f2f8f8"/><rect x="111" y="40" width="16" height="28" rx="4" fill="#2e9e94"/><rect x="131" y="48" width="12" height="20" rx="3" fill="#8fd6ce"/><rect x="147" y="42" width="15" height="26" rx="4" fill="#dcf1ee"/><rect x="166" y="46" width="11" height="22" rx="3" fill="#f2f8f8" opacity=".85"/><rect x="181" y="40" width="16" height="28" rx="4" fill="#8fd6ce"/><rect x="201" y="48" width="12" height="20" rx="3" fill="#8fd6ce"/>
+    </g>
+    <g>
+      <rect x="38" y="90" width="12" height="26" rx="3" fill="#8fd6ce"/><rect x="54" y="84" width="17" height="32" rx="4" fill="#dcf1ee"/><rect x="75" y="92" width="12" height="24" rx="3" fill="#8fd6ce"/><rect x="91" y="86" width="15" height="30" rx="4" fill="#f2f8f8" opacity=".9"/><rect x="110" y="90" width="11" height="26" rx="3" fill="#2e9e94"/><rect x="125" y="84" width="17" height="32" rx="4" fill="#8fd6ce"/><rect x="146" y="92" width="12" height="24" rx="3" fill="#dcf1ee"/><rect x="162" y="86" width="15" height="30" rx="4" fill="#8fd6ce"/><rect x="181" y="90" width="11" height="26" rx="3" fill="#cfede9"/><rect x="196" y="84" width="17" height="32" rx="4" fill="#dcf1ee"/>
+    </g>
+    <g>
+      <rect x="38" y="138" width="14" height="26" rx="4" fill="#dcf1ee"/><rect x="56" y="132" width="18" height="32" rx="4" fill="#138a83"/><rect x="79" y="140" width="12" height="24" rx="3" fill="#8fd6ce"/><rect x="95" y="134" width="16" height="30" rx="4" fill="#8fd6ce"/><rect x="115" y="138" width="12" height="26" rx="3" fill="#f2f8f8" opacity=".9"/>
+    </g>
+    <g>
+      <path d="M150 132h74l-8 40h-58z" fill="#138a83"/>
+      <path d="M150 132h74" stroke="#2e9e94" stroke-width="6" stroke-linecap="round"/>
+      <path d="M166 132l6-14m22 14 4-16m18 16 2-12" stroke="#8fd6ce" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="170" cy="150" r="6" fill="#dcf1ee"/><circle cx="190" cy="148" r="6" fill="#cfede9"/><circle cx="208" cy="151" r="6" fill="#8fd6ce"/>
+    </g>
+  </symbol>
+  <symbol id="illuPos" viewBox="0 0 220 160">
+    <ellipse cx="110" cy="148" rx="96" ry="9" fill="#0b1f29" opacity=".35"/>
+    <rect x="30" y="96" width="164" height="44" rx="7" fill="#0e6f6a"/>
+    <rect x="26" y="88" width="172" height="12" rx="5" fill="#f2f8f8"/>
+    <g>
+      <rect x="116" y="34" width="54" height="60" rx="7" fill="#142c38"/>
+      <rect x="122" y="41" width="42" height="30" rx="4" fill="#8fd6ce"/>
+      <rect x="127" y="47" width="26" height="4" rx="2" fill="#1b3a46"/>
+      <rect x="127" y="56" width="32" height="4" rx="2" fill="#1b3a46"/>
+      <circle cx="129" cy="81" r="4" fill="#8fd6ce"/><circle cx="141" cy="81" r="4" fill="#dcf1ee"/><circle cx="153" cy="81" r="4" fill="#cfede9"/>
+    </g>
+    <g>
+      <path d="M60 40h24l4 52H56z" fill="#f3f6f7"/>
+      <path d="M64 46h14M63 54h16M62 62h12M61 70h14" stroke="#138a83" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M60 40h24v-4H60z" fill="#8fd6ce"/>
+    </g>
+    <g>
+      <rect x="46" y="104" width="46" height="28" rx="5" fill="#dcf1ee"/>
+      <rect x="53" y="112" width="30" height="4" rx="2" fill="#138a83"/>
+      <rect x="53" y="120" width="20" height="4" rx="2" fill="#138a83" opacity=".7"/>
+      <circle cx="106" cy="120" r="8" fill="#dcf1ee" stroke="#2e9e94" stroke-width="2"/>
+      <circle cx="122" cy="124" r="6" fill="#8fd6ce" stroke="#138a83" stroke-width="1.6"/>
+    </g>
+    <g opacity=".95">
+      <path d="M178 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#dcf1ee"/>
+      <circle cx="196" cy="52" r="2.5" fill="#8fd6ce"/>
+    </g>
+  </symbol>
+
+  <!-- ---------- floating retail props · welcome + hero composition ---------- -->
+  <symbol id="propBag" viewBox="0 0 64 72">
+    <defs>
+      <linearGradient id="pBagG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eff7f7"/><stop offset=".55" stop-color="#bcede8"/><stop offset="1" stop-color="#5fd6c9"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="32" cy="68" rx="19" ry="3" fill="#08161f" opacity=".28"/>
+    <path d="M14 24h36l3 37.2a5.2 5.2 0 0 1-5.2 5.6H16.2A5.2 5.2 0 0 1 11 61.2Z" fill="url(#pBagG)"/>
+    <path d="M14 24h36l.6 7H13.4Z" fill="#f6fafa" opacity=".8"/>
+    <path d="M23.5 25.5v-6a8.5 8.5 0 0 1 17 0v6" fill="none" stroke="#2a968c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M21 40.5h22" stroke="#2aa79e" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <circle cx="43.5" cy="51" r="6.4" fill="#f3f6f7" opacity=".92"/>
+    <path d="M41 51h5M43.5 48.5v5" stroke="#138a83" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="propCart" viewBox="0 0 72 60">
+    <defs>
+      <linearGradient id="pCartG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8f0ec"/><stop offset="1" stop-color="#63d2c3"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="37" cy="56" rx="22" ry="3" fill="#08161f" opacity=".26"/>
+    <path d="M6 9h8.5l6.4 26.6h27.8L55 15.5H18" fill="none" stroke="#2aa79e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 16.5h31.5l-4.2 19H24.6Z" fill="url(#pCartG)"/>
+    <path d="M24.4 21.6h25.6l-.9 3.6H25.2Z" fill="#f6fafa" opacity=".55"/>
+    <circle cx="28.5" cy="45" r="4.4" fill="#0e6f6a"/><circle cx="46.5" cy="45" r="4.4" fill="#0e6f6a"/>
+    <circle cx="28.5" cy="45" r="1.6" fill="#8fd6ce"/><circle cx="46.5" cy="45" r="1.6" fill="#8fd6ce"/>
+  </symbol>
+  <symbol id="propBox" viewBox="0 0 60 60">
+    <defs>
+      <linearGradient id="pBoxT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f8f8"/><stop offset="1" stop-color="#c6eae6"/></linearGradient>
+      <linearGradient id="pBoxL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5ede6"/><stop offset="1" stop-color="#48c7b9"/></linearGradient>
+      <linearGradient id="pBoxR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd8cc"/><stop offset="1" stop-color="#28a77d"/></linearGradient>
+    </defs>
+    <ellipse cx="30" cy="57" rx="20" ry="3" fill="#08161f" opacity=".26"/>
+    <path d="M30 19 54 29 30 39 6 29Z" fill="url(#pBoxT)"/>
+    <path d="M6 29 30 39v16L6 45Z" fill="url(#pBoxL)"/>
+    <path d="M54 29 30 39v16l24-10Z" fill="url(#pBoxR)"/>
+    <path d="M30 19v20" stroke="#f6fafa" stroke-width="1.6" opacity=".5"/>
+    <path d="M18 34v9" stroke="#f6fafa" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="propTag" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="pTagG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3f9f9"/><stop offset="1" stop-color="#9fe8df"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="33" cy="58" rx="15" ry="2.6" fill="#08161f" opacity=".24"/>
+    <g transform="rotate(-16 32 30)">
+      <path d="M14 12h20l18 18-20 20L14 32Z" fill="url(#pTagG)"/>
+      <path d="M14 12h20l18 18-20 20L14 32Z" fill="none" stroke="#f6fafa" stroke-width="1.2" opacity=".55"/>
+      <circle cx="22" cy="20" r="3.2" fill="#2a968c"/>
+      <circle cx="30" cy="27" r="2.4" fill="none" stroke="#138a83" stroke-width="2"/>
+      <circle cx="38" cy="35" r="2.4" fill="none" stroke="#138a83" stroke-width="2"/>
+      <path d="M39.5 25.5 28.5 36.5" stroke="#138a83" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="propChart" viewBox="0 0 120 48">
+    <g fill="#5fd6c9" opacity=".5">
+      <rect x="4" y="26" width="13" height="18" rx="4"/>
+      <rect x="23" y="19" width="13" height="25" rx="4"/>
+      <rect x="42" y="23" width="13" height="21" rx="4"/>
+      <rect x="61" y="11" width="13" height="33" rx="4"/>
+      <rect x="80" y="17" width="13" height="27" rx="4"/>
+    </g>
+    <rect x="99" y="5" width="14" height="39" rx="4" fill="#dcf3ef" opacity=".85"/>
+    <path d="M8 25 29 18 50 21 71 11 92 15 106 7" fill="none" stroke="#eff7f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <circle cx="71" cy="11" r="2.4" fill="#ffffff"/>
+  </symbol>
+</defs></svg>
+<div class="bgart" aria-hidden="true"></div>
+<div class="authscreen" id="auth" hidden>
+  <img class="rs-scene" src="assets/welcome-store.jpg" width="1568" height="672" alt="" decoding="async" />
+  <div class="welcome-floats" aria-hidden="true">
+    <svg class="wf wf-box" viewBox="0 0 60 60"><use href="#propBox" width="60" height="60"/></svg>
+    <svg class="wf wf-bag" viewBox="0 0 64 72"><use href="#propBag" width="64" height="72"/></svg>
+    <svg class="wf wf-tag" viewBox="0 0 64 64"><use href="#propTag" width="64" height="64"/></svg>
+    <svg class="wf wf-cart" viewBox="0 0 72 60"><use href="#propCart" width="72" height="60"/></svg>
+    <div class="wf wf-note fn-sale">
+      <span class="dot"></span>
+      <span><b>FEFO</b><small>batch first-out</small></span>
+    </div>
+    <div class="wf wf-note fn-ai">
+      <svg class="spark" viewBox="0 0 120 48"><use href="#propChart" width="120" height="48"/></svg>
+      <span><b>AI</b><small>stock forecast</small></span>
+    </div>
+  </div>
+<header class="rs-head">
+    <div class="rs-brand">
+      <svg class="rs-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#rmMark"/></svg>
+      <div>
+        <strong>রিটেলমাইন্ড</strong>
+        <span class="rs-tag">স্টক · মেয়াদ · ন্যায্য দাম</span>
+      </div>
+    </div>
+    <div class="rs-tools">
+      <button type="button" class="rs-round" id="authNight" aria-label="ডার্ক মোড" aria-pressed="false" title="ডার্ক মোড">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      <div class="langswitch rs-lang" id="authLang">
+        <button type="button" data-lang="bn" class="active">বাংলা</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="rs-body">
+<section class="rs-step" id="roleStep">
+      <div class="rs-panel">
+        <svg class="rs-panel-art illu" viewBox="0 0 260 200" aria-hidden="true"><use href="#illuShelves" width="260" height="200"/></svg>
+        <h1>আপনি কে?</h1>
+        <p class="rs-lead">আপনার ভূমিকা বেছে নিন — তারপর আপনার কাজে দরকারি ফিচারগুলোই দেখানো হবে।</p>
+
+        <div class="rs-glabel">ব্যবসা</div>
+        <div class="rs-grid">
+          <button class="rtile" type="button" data-role="shop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 4.8 4h14.4L21 9.5"/><path d="M4 9.5h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-6h5v6"/></svg>
+            <span>দোকান মালিক<small>Shop owner</small></span>
+          </button>
+          <button class="rtile" type="button" data-role="retail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.6 11.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8Z"/><path d="M8.6 8V6a3.4 3.4 0 0 1 6.8 0v2"/><path d="M8 13h8"/></svg>
+            <span>খুচরা বিক্রেতা<small>Retailer</small></span>
+          </button>
+        </div>
+
+        <div class="rs-glabel">পাইকারি ও সরবরাহ</div>
+        <div class="rs-grid">
+          <button class="rtile" type="button" data-role="wholesale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5V20H3Z"/><path d="M3 8.5 12 13l9-4.5"/><path d="M12 13v7"/></svg>
+            <span>পাইকারি ব্যবসায়ী<small>Wholesaler</small></span>
+          </button>
+          <button class="rtile" type="button" data-role="supplier">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h11v9h-11z"/><path d="M13.5 10.5H18l3.5 3.2V16h-8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+            <span>সরবরাহকারী<small>Supplier</small></span>
+          </button>
+        </div>
+
+        <div class="rs-glabel">ক্রেতা</div>
+        <div class="rs-grid">
+          <button class="rtile" type="button" data-role="customer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg>
+            <span>শুধু ক্রেতা<small>Customer</small></span>
+          </button>
+        </div>
+
+        <p class="rs-note">ডেমো মকআপ — কোনো তথ্য সার্ভারে যায় না, সব সংখ্যা নমুনা।</p>
+      </div>
+    </section>
+<section class="rs-step" id="authStep" hidden>
+      <div class="rs-panel rs-cardpanel">
+        <button type="button" class="rs-back" id="authBack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+          ভূমিকা বদলান
+        </button>
+        <div class="rs-stephead">
+          <div>
+            <h2 id="authTitle">আবার স্বাগতম</h2>
+            <div class="lead" id="authLead">আপনার ড্যাশবোর্ডে ঢুকুন।</div>
+          </div>
+          <span class="chip mint" id="authRoleChip">দোকান মালিক</span>
+        </div>
+
+        <div class="authtabs" role="tablist">
+          <button type="button" data-auth="login" class="active" role="tab" aria-selected="true">লগইন</button>
+          <button type="button" data-auth="register" role="tab" aria-selected="false">নতুন অ্যাকাউন্ট</button>
+        </div>
+
+        <form class="authform" id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginPhone">মোবাইল নম্বর</label>
+            <input id="loginPhone" type="tel" inputmode="numeric" autocomplete="username" placeholder="০১৭xxxxxxxx" />
+          </div>
+          <div class="field">
+            <label for="loginPass">পাসওয়ার্ড</label>
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড" />
+          </div>
+          <div class="authrow">
+            <label class="check"><input type="checkbox" id="rememberMe" checked /> মনে রাখুন</label>
+            <button type="button" class="linkbtn" id="forgotBtn">পাসওয়ার্ড ভুলে গেছেন?</button>
+          </div>
+          <div class="autherr" id="loginErr" hidden></div>
+          <button type="submit" class="btn primary block">লগইন করুন</button>
+          <button type="button" class="btn ghost block" id="demoLogin">ডেমো অ্যাকাউন্ট দিয়ে দেখুন</button>
+        </form>
+
+        <form class="authform" id="registerForm" hidden novalidate>
+          <div class="field">
+            <label for="regName">আপনার নাম</label>
+            <input id="regName" type="text" autocomplete="name" placeholder="যেমন: রহিম উদ্দিন" />
+          </div>
+          <div class="field">
+            <label for="regShop" id="regShopLabel">দোকানের নাম</label>
+            <input id="regShop" type="text" autocomplete="organization" placeholder="যেমন: রহিম জেনারেল স্টোর" />
+          </div>
+          <div class="field">
+            <label>অ্যাকাউন্টের ধরন</label>
+            <div class="rolepick" id="rolePick">
+              <label class="roleopt on"><input type="radio" name="regRole" value="shop" checked /><span><b>দোকান মালিক</b><small class="en">Shop owner</small></span></label>
+              <label class="roleopt"><input type="radio" name="regRole" value="retail" /><span><b>খুচরা বিক্রেতা</b><small class="en">Retailer</small></span></label>
+              <label class="roleopt"><input type="radio" name="regRole" value="wholesale" /><span><b>পাইকারি ব্যবসায়ী</b><small class="en">Wholesaler</small></span></label>
+              <label class="roleopt"><input type="radio" name="regRole" value="supplier" /><span><b>সরবরাহকারী</b><small class="en">Supplier</small></span></label>
+              <label class="roleopt"><input type="radio" name="regRole" value="customer" /><span><b>শুধু ক্রেতা</b><small class="en">Customer only</small></span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="regPhone">মোবাইল নম্বর</label>
+            <input id="regPhone" type="tel" inputmode="numeric" autocomplete="username" placeholder="০১৭xxxxxxxx" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="regPass">পাসওয়ার্ড</label>
+              <input id="regPass" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর" />
+            </div>
+            <div class="field">
+              <label for="regPass2">পাসওয়ার্ড আবার</label>
+              <input id="regPass2" type="password" autocomplete="new-password" placeholder="আবার লিখুন" />
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="regTerms" /> আমি ডেমো শর্তাবলি মেনে নিচ্ছি</label>
+          <div class="autherr" id="regErr" hidden></div>
+          <button type="submit" class="btn primary block">অ্যাকাউন্ট তৈরি করুন</button>
+        </form>
+
+        <div class="authnote">এটি Round 1-এর ফ্রন্টএন্ড মকআপ — রেজিস্ট্রেশন ও লগইন কোনো সার্ভারে যায় না বা যাচাই হয় না, শুধু এই ব্রাউজারে ডেমো হিসেবে থাকে। ডেমো লগইন: ০১৭১২৩৪৫৬৭৮ · পাসওয়ার্ড demo1234</div>
+        <p class="authtiny">প্রোটোটাইপ, তাই আসল পাসওয়ার্ড এখানে ব্যবহার করবেন না।</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><use href="#rmMark"/></svg>
+      <div>
+        <strong>রিটেলমাইন্ড</strong>
+        <span class="en">RetailMind · stock · expiry · waste</span>
+      </div>
+    </div>
+    <div class="navlabel en">Workspace</div>
+    <div id="navlist" style="display:flex;flex-direction:column;gap:2px"></div>
+    <div class="sidebar-foot">
+      <div>Aethermind 2026 · Track 03<br>FMCG &amp; Retail · SDG 12.3</div>
+      <div class="phasechip"><i class="dot"></i> Round 1 · Frontend mockup</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h2 id="viewTitle">আজকের কাজ</h2>
+        <div class="sub en" id="viewSub">Today's Action Center</div>
+      </div>
+      <div class="row topbtns">
+        <button class="themebtn" id="themeBtn" type="button" aria-label="ডার্ক মোড" aria-pressed="false" title="ডার্ক মোড">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        </button>
+        <div class="langswitch" id="topLang">
+          <button type="button" data-lang="bn" class="active">বাংলা</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+        <div class="shopbox">
+          <div class="av" id="sessionAv">RJ</div>
+          <div class="shopid">
+            <strong id="sessionShop">রহিম জেনারেল স্টোর</strong>
+            <span class="en" id="sessionMeta">Demra, Dhaka · 3 Dec 2026</span>
+          </div>
+          <span class="chip rolechip" id="sessionRole">দোকান মালিক</span>
+        </div>
+        <button class="btn sm" id="logoutBtn" type="button">প্রস্থান</button>
+      </div>
+    </div>
+
+    <!-- ===================== HOME ===================== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-text">
+            <div class="eyebrow en">Shuvo shokal</div>
+            <h1>শুভ সকাল, <span id="heroGreet">রহিম জেনারেল স্টোর</span></h1>
+            <p>আজকের কাজগুলো এক জায়গায় — কোন ব্যাচ আগে বিক্রি করবেন, কোথায় ছাড় দেবেন, আর কী কিনবেন না।</p>
+          </div>
+          <div class="score">
+            <b>4</b>
+            <span>আজকের কাজ<br><span class="en">actions today</span></span>
+          </div>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <span class="stage-halo"></span>
+          <div class="stage-scene">
+            <img class="stage-main" src="assets/hero-store.jpg" width="1392" height="752" alt="" decoding="async" />
+            <span class="stage-note">
+              <svg viewBox="0 0 120 48"><use href="#propChart" width="120" height="48"/></svg>
+              <span><b>AI</b><small>demand trend</small></span>
+            </span>
+            <span class="stage-float f-bag"><svg viewBox="0 0 64 72"><use href="#propBag" width="64" height="72"/></svg></span>
+            <span class="stage-float f-cart"><svg viewBox="0 0 72 60"><use href="#propCart" width="72" height="60"/></svg></span>
+            <span class="stage-float f-tag"><svg viewBox="0 0 64 64"><use href="#propTag" width="64" height="64"/></svg></span>
+            <span class="stage-float f-box"><svg viewBox="0 0 60 60"><use href="#propBox" width="60" height="60"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-top:16px">
+        <div class="card kpi">
+          <div class="lbl">আজকের বিক্রি</div>
+          <div class="val">৳18,450</div>
+          <div class="dlt">+৬% গত ৭ দিনের তুলনায়</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">আজকের লাভ</div>
+          <div class="val">৳3,120</div>
+          <div class="dlt">মার্জিন ১৬.৯%</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">স্টক মূল্য</div>
+          <div class="val">৳2,42,000</div>
+          <div class="dlt">৮টি পণ্যে ৬টি ব্যাচ নিকটে</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">এই মাসে অপচয়</div>
+          <div class="val">4.2 kg</div>
+          <div class="dlt warn">৳1,180 ক্ষতি · মেয়াদ ও ভাঙা</div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <div class="row between">
+            <h3>আজকের কাজ <span class="en">Today's Action Center</span></h3>
+            <span class="chip">AI সহায়ক</span>
+          </div>
+          <div class="actions">
+            <div class="action urgent">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v5m0 3.5v.5"/><path d="M10.3 3.9 2.6 17.2A1.6 1.6 0 0 0 4 19.6h16a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a1.6 1.6 0 0 0-3.4 0Z"/></svg>
+              </div>
+              <div>
+                <h4>দুধের ব্যাচ আগে বিক্রি করুন <span class="chip red">জরুরি</span></h4>
+                <p>Milk Vita ১ লিটার · ব্যাচ M-2411 · ১৪ প্যাক · মেয়াদ শেষ ২ দিনে। FEFO নিয়মে আগে এটি বিক্রি করুন।</p>
+                <div class="btns">
+                  <button class="btn sm primary" data-goto="expiry">FEFO তালিকা</button>
+                  <button class="btn sm ghost" data-goto="waste">অপচয় দেখুন</button>
+                </div>
+              </div>
+            </div>
+            <div class="action warn">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12.6 20.6a2 2 0 0 1-2.8 0L3 13.8V3h10.8l6.8 6.8a2 2 0 0 1 0 2.8Z"/><circle cx="7.8" cy="7.8" r="1.1"/></svg>
+              </div>
+              <div>
+                <h4>দইয়ে ছাড় ভাবুন <span class="chip amber">বিক্রি ধীর</span></h4>
+                <p>মিষ্টি দই ৫০০g · ৮ প্যাক · ৩ দিনে মেয়াদ, দিনে মাত্র ৩ প্যাক বিক্রি হচ্ছে। ১০% ছাড়ে মেয়াদের আগে শেষ হওয়ার সম্ভাবনা বেশি।</p>
+                <div class="btns"><button class="btn sm" data-goto="expiry">মেয়াদ দেখুন</button></div>
+              </div>
+            </div>
+            <div class="action">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.4 12.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+              </div>
+              <div>
+                <h4>আজ তেল কিনবেন না <span class="chip">সাশ্রয় ৳1,850</span></h4>
+                <p>সয়াবিন তেল ৫ লিটার · বর্তমান স্টক ৯ দিনের চাহিদা কভার করছে। এখন কিনলে স্টক ও টাকা আটকে থাকবে।</p>
+                <div class="btns"><button class="btn sm" data-goto="shop">স্টক দেখুন</button></div>
+              </div>
+            </div>
+            <div class="action">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20v-4"/></svg>
+              </div>
+              <div>
+                <h4>ঈদের চাহিদা বাড়ছে — চাল ও চিনি <span class="chip blue">DemandPulse</span></h4>
+                <p>ক্যালেন্ডার অনুযায়ী চাহিদা বাড়ার সময় আসছে। বর্তমান স্টক ৪ দিনের; ২ ব্যাগ চাল যোগ করার পরামর্শ (আপনার অনুমোদনের পর)।</p>
+                <div class="btns"><button class="btn sm" data-goto="market">বাজার ব্রিফিং</button></div>
+              </div>
+            </div>
+            <div class="action">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+              </div>
+              <div>
+                <h4>সস্তা যাচাইকৃত সরবরাহকারী <span class="chip grey">FUTURE</span></h4>
+                <p>SupplyLink · চাল ৳2/kg কম, ডেলিভারি সহ মোট খরচে ৳1,720 সাশ্রয়। সূত্র: পাইলট সরবরাহকারী (নমুনা)।</p>
+                <div class="btns"><button class="btn sm" data-goto="market">তুলনা দেখুন</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack" id="homeStack">
+          <div class="card">
+            <h3>বিক্রির ধারা <span class="en">Last 7 days</span></h3>
+            <div class="bars">
+              <div class="barc"><i style="height:74%"></i><b>শনি</b><em>14.2k</em></div>
+              <div class="barc"><i style="height:82%"></i><b>রবি</b><em>15.6k</em></div>
+              <div class="barc"><i style="height:67%"></i><b>সোম</b><em>12.8k</em></div>
+              <div class="barc"><i style="height:91%"></i><b>মঙ্গল</b><em>17.3k</em></div>
+              <div class="barc"><i style="height:86%"></i><b>বুধ</b><em>16.4k</em></div>
+              <div class="barc"><i style="height:100%"></i><b>বৃহ</b><em>19.1k</em></div>
+              <div class="barc"><i style="height:97%"></i><b>শুক্র</b><em>18.4k</em></div>
+            </div>
+            <div class="divider"></div>
+            <div class="kv"><span>সর্বোচ্চ বিক্রি</span><strong>বৃহস্পতিবার · ৳19,100</strong></div>
+            <div class="kv"><span>গড় দৈনিক</span><strong>৳16,540</strong></div>
+          </div>
+          <div class="card">
+            <h3>অপচয় থার্মোমিটার <span class="en">Waste meter</span></h3>
+            <div class="row" style="margin-top:10px;gap:16px">
+              <div>
+                <div class="val" style="font-size:24px;font-weight:700">4.2 kg</div>
+                <div class="tiny muted">ডিসেম্বর · মেয়াদ ও ভাঙা</div>
+              </div>
+              <div style="margin-left:auto;text-align:right">
+                <div style="font-size:24px;font-weight:700;color:var(--amber)">৳1,180</div>
+                <div class="tiny muted">আনুমানিক ক্ষতি</div>
+              </div>
+            </div>
+            <div class="meter" style="margin-top:12px"><i style="width:38%"></i></div>
+            <p class="tiny muted" style="margin-top:8px">লক্ষ্য: বেসলাইনের তুলনায় ৩০% অপচয় কমানো। বর্তমান অগ্রগতি: ১৭% (নমুনা)।</p>
+            <button class="btn sm ghost" style="margin-top:10px" data-goto="waste">বিস্তারিত রিপোর্ট</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SHOP MANAGER ===================== -->
+    <section class="view" id="view-shop">
+      <div class="grid g4">
+        <div class="card kpi"><div class="lbl">পণ্য</div><div class="val">৮</div><div class="dlt">৪টি ব্যাচ নিকটে</div></div>
+        <div class="card kpi"><div class="lbl">স্টক মূল্য</div><div class="val">৳2,42,000</div><div class="dlt">ক্রয়মূল্যে</div></div>
+        <div class="card kpi"><div class="lbl">এই সপ্তাহে লাভ</div><div class="val">৳21,400</div><div class="dlt">মার্জিন ১৬.২%</div></div>
+        <div class="card kpi"><div class="lbl">কম স্টক</div><div class="val">২</div><div class="dlt warn">ডিম এবং চিনি</div></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="row between">
+          <h3>পণ্য ও স্টক <span class="en">Products, batches &amp; selling rate</span></h3>
+          <div class="row">
+            <input type="search" id="shopSearch" placeholder="পণ্য খুঁজুন…" style="max-width:210px" />
+            <button class="btn sm primary" id="addProductBtn">+ নতুন ব্যাচ</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table id="productTable">
+            <thead>
+              <tr>
+                <th>পণ্য</th><th>স্টক</th><th>বিক্রির হার</th><th>কভার</th><th>ক্রয় / বিক্রি</th><th>লাভ</th><th>অবস্থা</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="name">দুধ ১ লিটার<small>Milk Vita · M-2411</small></span></td>
+                <td>১৪ প্যাক</td><td>১২/দিন</td><td>১.২ দিন</td><td>৳68 / ৳80</td><td style="color:var(--green600);font-weight:600">৳168</td>
+                <td><span class="chip red">মেয়াদ নিকটে</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">মিষ্টি দই ৫০০g<small>ব্যাচ M-2409</small></span></td>
+                <td>৮ প্যাক</td><td>৩/দিন</td><td>২.৭ দিন</td><td>৳38 / ৳48</td><td style="color:var(--green600);font-weight:600">৳80</td>
+                <td><span class="chip amber">মেয়াদ ৩ দিনে</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">মিনিকেট চাল ৫০kg<small>ব্যাচ R-2210</small></span></td>
+                <td>৬ ব্যাগ</td><td>০.৭/দিন</td><td>৮.৬ দিন</td><td>৳3,250 / ৳3,450</td><td style="color:var(--green600);font-weight:600">৳1,200</td>
+                <td><span class="chip">ঠিক আছে</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">চিনি ১kg<small>ব্যাচ S-2412</small></span></td>
+                <td>২২ প্যাক</td><td>৫/দিন</td><td>৪.৪ দিন</td><td>৳108 / ৳125</td><td style="color:var(--green600);font-weight:600">৳374</td>
+                <td><span class="chip amber">কম স্টক</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">সয়াবিন তেল ৫L<small>ব্যাচ O-2407</small></span></td>
+                <td>৯ বোতল</td><td>১/দিন</td><td>৯ দিন</td><td>৳890 / ৳960</td><td style="color:var(--green600);font-weight:600">৳630</td>
+                <td><span class="chip">ঠিক আছে</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">মসুর ডাল ১kg<small>ব্যাচ D-2414</small></span></td>
+                <td>১৮ প্যাক</td><td>৪/দিন</td><td>৪.৫ দিন</td><td>৳128 / ৳145</td><td style="color:var(--green600);font-weight:600">৳306</td>
+                <td><span class="chip">ঠিক আছে</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">ডিম (১২ pcs)<small>ব্যাচ E-2415</small></span></td>
+                <td>১১ ট্রে</td><td>৬/দিন</td><td>১.৮ দিন</td><td>৳118 / ৳138</td><td style="color:var(--green600);font-weight:600">৳220</td>
+                <td><span class="chip amber">কম স্টক</span></td>
+              </tr>
+              <tr>
+                <td><span class="name">চানাচুর ২৫০g<small>ব্যাচ C-2398</small></span></td>
+                <td>৩০ প্যাক</td><td>২/দিন</td><td>১৫ দিন</td><td>৳44 / ৳60</td><td style="color:var(--green600);font-weight:600">৳480</td>
+                <td><span class="chip red">ব্যাচ নিকটে</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tiny muted" style="margin-top:10px">কভার = বর্তমান স্টক ÷ দৈনিক বিক্রির হার। সমস্ত সংখ্যা নমুনা ডেটা।</p>
+      </div>
+
+      <div class="grid g2e" style="margin-top:16px">
+        <div class="card">
+          <h3>ক্ষতি ও অপচয় রেকর্ড <span class="en">Loss &amp; food waste log</span></h3>
+          <div class="tablewrap">
+            <table style="min-width:420px">
+              <thead><tr><th>তারিখ</th><th>পণ্য</th><th>পরিমাণ</th><th>কারণ</th><th>টাকা</th></tr></thead>
+              <tbody>
+                <tr><td>০২ ডিসে</td><td>দুধ ১L</td><td>৩ প্যাক</td><td><span class="chip red">মেয়াদ শেষ</span></td><td>৳255</td></tr>
+                <tr><td>০১ ডিসে</td><td>চানাচুর</td><td>০.৬ kg</td><td><span class="chip amber">ভাঙা প্যাকেট</span></td><td>৳120</td></tr>
+                <tr><td>৩০ নভে</td><td>মিষ্টি দই</td><td>৪ প্যাক</td><td><span class="chip red">মেয়াদ শেষ</span></td><td>৳180</td></tr>
+                <tr><td>২৯ নভে</td><td>টমেটো</td><td>১.২ kg</td><td><span class="chip grey">নষ্ট</span></td><td>৳95</td></tr>
+                <tr><td>২৮ নভে</td><td>দুধ ১L</td><td>২ প্যাক</td><td><span class="chip red">মেয়াদ শেষ</span></td><td>৳170</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tiny muted" style="margin-top:10px">প্রতিটি মেয়াদোত্তীর্ণ, নষ্ট বা ফেলে দেওয়া পণ্য এখানে kg, কারণ ও টাকাসহ রেকর্ড হয় — তাই অপচয় লাভ-ক্ষতিতে দেখা যায়।</p>
+        </div>
+        <div class="card">
+          <h3>সরবরাহকারী <span class="en">Supplier record</span></h3>
+          <div class="kv"><span>মিনিকেট চাল</span><strong>হাজী ট্রেডার্স · ৳3,250/ব্যাগ</strong></div>
+          <div class="kv"><span>চিনি</span><strong>নিউ মার্কেট হোলসেল · ৳108/kg</strong></div>
+          <div class="kv"><span>দুধ</span><strong>Milk Vita ডিলার · ৳68/প্যাক</strong></div>
+          <div class="kv"><span>ডিম</span><strong>কাঁচাবাজার ট্রেডার · ৳118/ট্রে</strong></div>
+          <div class="kv"><span>শেষ অর্ডার</span><strong>২৮ নভেম্বর ২০২৬</strong></div>
+          <div class="kv"><span>নির্ভরযোগ্যতা</span><strong>৩/৫ · সময়মতো ডেলিভারি</strong></div>
+          <div class="banner green" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5c0 4.6 3.2 8.3 8 9.5 4.8-1.2 8-4.9 8-9.5v-5z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>আপনার দোকানের ডেটা কেবল আপনি দেখেন। ডিস্ট্রিবিউটর ও ফ্যাক্টরি শুধু একত্রিত (anonymized) তথ্য পাবে।</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <strong>নোট:</strong> এই পর্দাটি Round 1-এর স্ট্যাটিক ফ্রন্টএন্ড মকআপ। পণ্য যোগ, বিক্রি রেকর্ড ও হিসাব সংরক্ষণ (ডেটাবেস) বিল্ড ফেজে তৈরি হবে। সব সংখ্যা নমুনা।
+      </div>
+    </section>
+
+    <!-- ===================== EXPIRY ===================== -->
+    <section class="view" id="view-expiry">
+      <div class="banner amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v5m0 3.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+        <span><strong>নিয়ম:</strong> RetailMind কখনো মেয়াদোত্তীর্ণ বা অনিরাপদ খাবার বিক্রির পরামর্শ দেয় না। মেয়াদের তারিখ সবসময় রেকর্ড বা যাচাই করা হয় — অনুমান করা হয় না।</span>
+      </div>
+
+      <div class="row between" style="margin:18px 0 4px">
+        <h3 style="font-size:15px">FEFO সিরিয়াল <span class="en" style="font-size:11px;color:var(--muted)">First Expired, First Out</span></h3>
+        <span class="chip">৪টি ব্যাচ নজরদারিতে</span>
+      </div>
+
+      <div class="stack" style="gap:10px">
+        <div class="expiry crit">
+          <div>
+            <h4>দুধ ১ লিটার <span class="chip red">আগে বিক্রি করুন</span></h4>
+            <p class="tiny muted">Milk Vita · ব্যাচ M-2411 · ১৪ প্যাক · ক্রয় ৳68 · বিক্রি ৳80</p>
+          </div>
+          <div class="daybig">২ দিন<small>বাকি আছে</small></div>
+          <div class="meter"><i style="width:88%"></i></div>
+          <div class="small muted" style="grid-column:1/-1">পরামর্শ: আজ ও কালকের মধ্যে সব ১৪ প্যাক বিক্রি করুন। শেষ দিনে (১ দিন বাকি) ১০% ছাড় — আনুমানিক ৳112 ক্ষতি থেকে বাঁচবে।</div>
+        </div>
+        <div class="expiry warn">
+          <div>
+            <h4>মিষ্টি দই ৫০০g <span class="chip amber">ছাড় ভাবুন</span></h4>
+            <p class="tiny muted">ব্যাচ M-2409 · ৮ প্যাক · দিনে ৩ প্যাক বিক্রি</p>
+          </div>
+          <div class="daybig">৩ দিন<small>বাকি আছে</small></div>
+          <div class="meter"><i style="width:72%"></i></div>
+          <div class="small muted" style="grid-column:1/-1">পরামর্শ: ১০% ছাড় দিলে ৮ প্যাক ৩ দিনে শেষ হওয়ার সম্ভাবনা বেশি। ছাড়ের সিদ্ধান্ত আপনার।</div>
+        </div>
+        <div class="expiry warn">
+          <div>
+            <h4>চানাচুর ২৫০g <span class="chip amber">ব্যাচ নিকটে</span></h4>
+            <p class="tiny muted">ব্যাচ C-2398 · ৩০ প্যাক · দিনে ২ প্যাক বিক্রি</p>
+          </div>
+          <div class="daybig">১৫ দিন<small>বাকি আছে</small></div>
+          <div class="meter"><i style="width:44%"></i></div>
+          <div class="small muted" style="grid-column:1/-1">পরামর্শ: ৩০ প্যাক ১৫ দিনে শেষ হবে না — নতুন অর্ডার সাময়িকভাবে বন্ধ রাখুন।</div>
+        </div>
+        <div class="expiry">
+          <div>
+            <h4>ডিম (১২ pcs) <span class="chip">ঠিক আছে</span></h4>
+            <p class="tiny muted">ব্যাচ E-2415 · ১১ ট্রে · দিনে ৬ ট্রে</p>
+          </div>
+          <div class="daybig" style="color:var(--green600)">২১ দিন<small>বাকি আছে</small></div>
+          <div class="meter"><i style="width:16%"></i></div>
+          <div class="small muted" style="grid-column:1/-1">স্টক কম, তবে মেয়াদ নিয়ে চিন্তা নেই। আগে পুনরায় স্টক করুন।</div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <strong>কীভাবে কাজ করে:</strong> শুরুতে শুধু তারিখের নিয়ম (মেয়াদ কত দিন বাকি) ও গড় বিক্রির হার দিয়ে সাজেশন দেওয়া হয়। বেশি নির্ভরযোগ্য ডেটা জমলে পরে উন্নত পূর্বাভাস যোগ হবে।
+      </div>
+    </section>
+
+    <!-- ===================== MARKET ===================== -->
+    <section class="view" id="view-market">
+      <div class="banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span><strong>নমুনা ব্রিফিং:</strong> নিচের ব্রিফিংগুলো Frontend মকআপের জন্য বানানো নমুনা — বাস্তব সূত্র এখনো যাচাই করা হয়নি। প্রতিটি তথ্যে সূত্র ও তারিখ দেখানো হবে; তথ্য পুরোনো হলে তা স্পষ্ট লেখা থাকবে।</span>
+      </div>
+
+      <div class="grid g2e" style="margin-top:16px">
+        <div class="card">
+          <div class="row between">
+            <h3>সাপ্তাহিক ব্রিফিং <span class="en">Weekly brief</span></h3>
+            <span class="chip blue">AI সারাংশ</span>
+          </div>
+          <div class="stack" style="gap:12px;margin-top:12px">
+            <div>
+              <div class="row between"><strong style="font-size:13.5px">চাল ও চিনির দাম ঊর্ধ্বমুখী</strong><span class="chip grey">মাঝারি আস্থা</span></div>
+              <p class="small muted" style="margin-top:3px">ঈদের আগে চাহিদা বাড়ার সাথে সাথে দাম বাড়ছে। ডিসেম্বরের শুরুতে দুই ব্যাগ চাল যোগ করলে দাম বাড়ার আগেই কেনা যাবে।</p>
+              <p class="tiny" style="color:var(--muted);margin-top:4px">সূত্র: নমুনা বাজার দর রিপোর্ট · তারিখ: ০১ ডিসেম্বর ২০২৬</p>
+            </div>
+            <div class="divider" style="margin:2px 0"></div>
+            <div>
+              <div class="row between"><strong style="font-size:13.5px">সয়াবিন তেলের সরবরাহ স্বাভাবিক</strong><span class="chip">উচ্চ আস্থা</span></div>
+              <p class="small muted" style="margin-top:3px">দাম এই সপ্তাহে স্থির। ৯ দিনের স্টক আছে — এখনই বেশি কেনার দরকার নেই।</p>
+              <p class="tiny" style="color:var(--muted);margin-top:4px">সূত্র: নমুনা সরবরাহকারী তালিকা · তারিখ: ০২ ডিসেম্বর ২০২৬</p>
+            </div>
+            <div class="divider" style="margin:2px 0"></div>
+            <div>
+              <div class="row between"><strong style="font-size:13.5px">নতুন আমদানি নীতি — শুধু লক্ষ্য রাখুন</strong><span class="chip amber">যাচাই প্রয়োজন</span></div>
+              <p class="small muted" style="margin-top:3px">প্রস্তাবিত নীতির খসড়া শোনা যাচ্ছে; এখনো আনুষ্ঠানিক ঘোষণা নয়। কোনো সিদ্ধান্তের আগে অফিসিয়াল সূত্র দেখুন।</p>
+              <p class="tiny" style="color:var(--muted);margin-top:4px">সূত্র: নমুনা · কোন আনুষ্ঠানিক নথি যাচাই করা হয়নি</p>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>বাংলাদেশ ক্যালেন্ডার <span class="en">DemandPulse</span></h3>
+            <div class="cal">
+              <div class="calday hi"><b>রমজান</b><span>চাল, চিনি, ডাল বেশি বিক্রি</span></div>
+              <div class="calday hi"><b>ঈদ-উল-ফিতর</b><span>দুধ ও মিষ্টি চাহিদা বাড়ে</span></div>
+              <div class="calday"><b>বর্ষা</b><span>সবজি দাম বাড়ে</span></div>
+              <div class="calday"><b>পহেলা বৈশাখ</b><span>মিষ্টি ও পানীয়</span></div>
+            </div>
+            <p class="tiny muted" style="margin-top:10px">এই কারণগুলোই ভবিষ্যতে চাহিদার পূর্বাভাসে যোগ হবে। এখন শুধু তথ্য হিসেবে দেখানো হচ্ছে।</p>
+          </div>
+          <div class="card">
+            <h3>ভেরিফাইড সরবরাহ <span class="chip grey">FUTURE</span></h3>
+            <div class="kv"><span>হাজী ট্রেডার্স · চাল</span><strong>৳3,250/ব্যাগ · যাচাইকৃত</strong></div>
+            <div class="kv"><span>নিউ মার্কেট হোলসেল · চিনি</span><strong>৳108/kg · যাচাইকৃত</strong></div>
+            <div class="kv"><span>ভ্যান-এ-ভ্যান · তেল (নমুনা)</span><strong>৳3,980/৫ বোতল</strong></div>
+            <p class="tiny muted" style="margin-top:10px">SupplyLink শুরুতে ফ্রি-ফ্রি ম্যানুয়াল ডিরেক্টরি হিসেবে চলবে — পরে পাইলট ডিস্ট্রিবিউটরদের থেকে লাইভ অফার আসবে।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAIR PRICE ===================== -->
+    <section class="view" id="view-price">
+      <div class="grid g2">
+        <div class="card">
+          <h3>দাম যাচাই <span class="en">Price check against MRP</span></h3>
+          <p class="small muted" style="margin:6px 0 14px">একটি পণ্য বেছে নিন এবং যে দাম জিজ্ঞাসা করা হচ্ছে তা লিখুন। এটা শুধু তথ্য — কোনো আইনি রায় নয়।</p>
+          <div class="grid g2e" style="gap:12px">
+            <div class="field">
+              <label for="prodSel">পণ্য</label>
+              <select id="prodSel">
+                <option value="rice">মিনিকেট চাল (প্রতি kg)</option>
+                <option value="sugar">চিনি (প্রতি kg)</option>
+                <option value="oil">সয়াবিন তেল (প্রতি লিটার)</option>
+                <option value="milk">দুধ (প্রতি লিটার)</option>
+                <option value="egg">ডিম (প্রতি পিস)</option>
+                <option value="dal">মসুর ডাল (প্রতি kg)</option>
+                <option value="chanachur">চানাচুর ২৫০g</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="priceInput">দাম (৳)</label>
+              <input id="priceInput" type="number" inputmode="decimal" placeholder="যেমন ৭৫" value="82" min="1" />
+            </div>
+          </div>
+          <button class="btn primary" id="checkPriceBtn" style="margin-top:14px">দাম যাচাই করুন</button>
+          <div class="result ok" id="priceResult">
+            <b id="priceTitle">স্বাভাবিক পরিসরে</b>
+            <p class="small" id="priceBody">চালের জন্য MRP ৳72/kg; রেফারেন্স পরিসর ৳66–৳78। আপনি ৳82 দিয়েছেন — পরিসরটি অতিক্রম করেছে।</p>
+            <p class="tiny muted" style="margin-top:8px">সূত্র: নমুনা রেফারেন্স দর · যাচাই করা হয়নি ★ এটা আইনি রায় নয়</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>রেফারেন্স দর <span class="en">Illustrative reference prices</span></h3>
+            <div class="tablewrap">
+              <table style="min-width:360px">
+                <thead><tr><th>পণ্য</th><th>MRP</th><th>স্বাভাবিক পরিসর</th></tr></thead>
+                <tbody>
+                  <tr><td>চাল (kg)</td><td>৳72</td><td>৳66 – ৳78</td></tr>
+                  <tr><td>চিনি (kg)</td><td>৳125</td><td>৳118 – ৳135</td></tr>
+                  <tr><td>সয়াবিন তেল (L)</td><td>৳185</td><td>৳175 – ৳195</td></tr>
+                  <tr><td>দুধ (L)</td><td>৳90</td><td>৳85 – ৳95</td></tr>
+                  <tr><td>ডিম (পিস)</td><td>৳12.5</td><td>৳11.5 – ৳14</td></tr>
+                  <tr><td>মসুর ডাল (kg)</td><td>৳145</td><td>৳135 – ৳160</td></tr>
+                  <tr><td>চানাচুর ২৫০g</td><td>৳60</td><td>৳55 – ৳65</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tiny muted" style="margin-top:10px">নমুনা দর — বাস্তব MRP ও সরকারি তালিকা যাচাই করা হয়নি।</p>
+          </div>
+          <div class="card">
+            <div class="banner amber" style="margin:0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v5m0 3.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              <span><strong>শব্দ ব্যবহার:</strong> আমরা কখনো বলি “অবৈধ দাম” নয় — বলি “সম্ভবত আইনি সীমার উপরে, সংশ্লিষ্ট কর্তৃপক্ষের সাথে যাচাই করুন”। ভুল অভিযোগ যেন কোনো দোকানকে ক্ষতি না করে।</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WASTE ===================== -->
+    <section class="view" id="view-waste">
+      <div class="grid g4">
+        <div class="card kpi"><div class="lbl">অপচয়</div><div class="val">4.2 kg</div><div class="dlt">এই মাসে (ডিসেম্বর)</div></div>
+        <div class="card kpi"><div class="lbl">অপচয় হার</div><div class="val">1.7%</div><div class="dlt">স্টকের তুলনায়</div></div>
+        <div class="card kpi"><div class="lbl">ক্ষতি</div><div class="val">৳1,180</div><div class="dlt warn">৳ এই মাসে</div></div>
+        <div class="card kpi"><div class="lbl">সময়মতো বিক্রি</div><div class="val">82%</div><div class="dlt">মেয়াদের আগে বিক্রি হয়েছে</div></div>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <h3>কারণ অনুযায়ী অপচয় <span class="en">Waste by cause</span></h3>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div class="row between small"><span>মেয়াদ শেষ</span><strong>৫৮%</strong></div>
+              <div class="meter" style="margin-top:5px"><i style="width:58%"></i></div>
+            </div>
+            <div>
+              <div class="row between small"><span>ভাঙা / ক্ষতিগ্রস্ত</span><strong>২২%</strong></div>
+              <div class="meter" style="margin-top:5px"><i style="width:22%;background:linear-gradient(90deg,#cfede8,#2e9e94)"></i></div>
+            </div>
+            <div>
+              <div class="row between small"><span>ধীর বিক্রি</span><strong>১৪%</strong></div>
+              <div class="meter" style="margin-top:5px"><i style="width:14%;background:linear-gradient(90deg,#8fd6ce,#138a83)"></i></div>
+            </div>
+            <div>
+              <div class="row between small"><span>অন্যান্য (নষ্ট)</span><strong>৬%</strong></div>
+              <div class="meter" style="margin-top:5px"><i style="width:6%;background:linear-gradient(90deg,#d2e6e6,#9dbec2)"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>ইমপ্যাক্ট <span class="en">SDG 12.3 progress</span></h3>
+          <p class="small muted" style="margin-top:8px">বেসলাইনের তুলনায় অপচয় কমানোর লক্ষ্য ৩০%।</p>
+          <div class="row" style="margin-top:12px;gap:16px">
+            <div>
+              <div style="font-size:26px;font-weight:700">17%</div>
+              <div class="tiny muted">বর্তমান অগ্রগতি (নমুনা)</div>
+            </div>
+            <div style="margin-left:auto">
+              <div style="font-size:26px;font-weight:700;color:var(--green600)">৳4,760</div>
+              <div class="tiny muted">এই মাসে বাঁচানো (নমুনা)</div>
+            </div>
+          </div>
+          <div class="meter" style="margin-top:12px"><i style="width:57%;background:linear-gradient(90deg,#8fd6ce,#138a83)"></i></div>
+          <div class="divider"></div>
+          <div class="kv"><span>মেয়াদোত্তীর্ণ খাবার অপসারণ</span><strong>১০০% রেকর্ড করা</strong></div>
+          <div class="kv"><span>মেয়াদোত্তীর্ণ বিক্রি</span><strong>০% — নিয়মে নিষিদ্ধ</strong></div>
+          <div class="kv"><span>অপচয় রিপোর্ট</span><strong>সাপ্তাহিক</strong></div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <strong>কীভাবে মাপা হয়:</strong> প্রতিটি মেয়াদোত্তীর্ণ, ক্ষতিগ্রস্ত বা ফেলে দেওয়া পণ্য kg, কারণ ও টাকায় রেকর্ড হয়। রিপোর্টে দেখানো হয় অপচয়ের হার, মেয়াদের আগে বিক্রি হওয়ার হার, ও বেসলাইনের তুলনায় হ্রাস। এখানকার সংখ্যাগুলো নমুনা — বাস্তব অর্জন দাবি করা হচ্ছে না।
+      </div>
+    </section>
+
+    <!-- ===================== ASSISTANT ===================== -->
+    <section class="view" id="view-assistant">
+      <div class="banner green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg>
+        <span><strong>এই সহায়ক একটি মকআপ।</strong> উত্তরগুলো স্ক্রিপ্ট করা নমুনা — আসল AI বিল্ড ফেজে আসবে। Rule: টাকা খরচ বা তথ্য প্রকাশের আগে সবসময় আপনার অনুমোদন নেওয়া হবে।</span>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="chat">
+          <div class="chathead">
+            <div class="mark" style="width:32px;height:32px;border-radius:10px;font-size:15px">R</div>
+            <div>
+              <strong style="font-size:13.5px">RetailMind সহায়ক</strong>
+              <div class="tiny muted">বাংলা / English · ডেমো</div>
+            </div>
+            <span class="chip" style="margin-left:auto">নমুনা</span>
+          </div>
+          <div class="chatbody" id="chatBody">
+            <div class="msg bot">
+              আসসালামু আলাইকুম। আমি আপনার দোকানের সহায়ক। স্টক, মেয়াদ, দাম বা বাজার নিয়ে জিজ্ঞাসা করুন — আমি আপনার নিজের ডেটা থেকেই উত্তর দেব, অনুমান করব না।
+            </div>
+          </div>
+          <div class="chipsrow" id="quickChips">
+            <button data-q="নতুন ব্যাচ কীভাবে যোগ করব?">নতুন ব্যাচ কীভাবে?</button>
+            <button data-q="এই মাসে সবচেয়ে বেশি ক্ষতি কোন পণ্যে?">ক্ষতির হিসাব</button>
+            <button data-q="ঈদে চাল বেশি কিনব?">ঈদে কী কিনব?</button>
+            <button data-q="চালের দাম ঠিক আছে?">দাম যাচাই</button>
+          </div>
+          <div class="chatinput">
+            <input id="chatInput" placeholder="বাংলায় লিখুন…" />
+            <button class="btn primary" id="chatSend">পাঠান</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>সহায়ক কি কি করে <span class="en">What the assistant does</span></h3>
+            <div class="stack" style="gap:11px;margin-top:10px">
+              <div><strong style="font-size:13px">পথ দেখায়</strong><p class="small muted">“ব্যাচ কীভাবে যোগ করব?” — ধাপে ধাপে সহজ ভাষায় দেখাবে।</p></div>
+              <div><strong style="font-size:13px">হিসাব পড়ে</strong><p class="small muted">আপনার নিজের সংখ্যা থেকে উত্তর দেয়, এবং কোন সংখ্যা ব্যবহার করেছে তা দেখায়।</p></div>
+              <div><strong style="font-size:13px">পরামর্শ দেয়</strong><p class="small muted">ঈদ, স্টক ও বাজার তথ্য মিলিয়ে পরামর্শ; তথ্য কম হলে স্পষ্ট বলে দেয়।</p></div>
+              <div><strong style="font-size:13px">আপনার অনুমোদনে কাজ করে</strong><p class="small muted">যা কিছু টাকা খরচ করে বা তথ্য প্রকাশ করে, আগে জিজ্ঞাসা করে।</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>নিরাপত্তার নিয়ম <span class="en">Guardrails</span></h3>
+            <div class="kv"><span>মেয়াদোত্তীর্ণ খাবার</span><strong>কখনো বিক্রির পরামর্শ নয়</strong></div>
+            <div class="kv"><span>মেয়াদের তারিখ</span><strong>রেকর্ড বা যাচাই — অনুমান নয়</strong></div>
+            <div class="kv"><span>দাম সংক্রান্ত ভাষা</span><strong>“সম্ভবত”, আইনি রায় নয়</strong></div>
+            <div class="kv"><span>তথ্যহীন প্রশ্ন</span><strong>“আমি নিশ্চিত নই” বলে</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROFILE ===================== -->
+    <section class="view" id="view-profile">
+      <div class="pcover">
+        <div class="pcover-bg"></div>
+        <svg class="pcover-art illu" viewBox="0 0 220 160" aria-hidden="true"><use href="#illuPos" width="220" height="160"/></svg>
+        <div class="pcover-body">
+          <div class="pavatar" id="profileAv">RJ</div>
+          <div class="pident">
+            <h3 id="profileName">রহিম উদ্দিন</h3>
+            <p class="small" id="profileSub">দোকান মালিক · রহিম জেনারেল স্টোর</p>
+            <div class="row" style="gap:6px;margin-top:9px">
+              <span class="chip blue" id="profileRoleChip">দোকান মালিক</span>
+              <span class="chip grey" id="profilePhoneChip">০১৭১২৩৪৫৬৭৮</span>
+              <span class="chip amber">ডেমো অ্যাকাউন্ট</span>
+            </div>
+          </div>
+          <button class="btn sm" id="profileLogoutTop" type="button" style="margin-left:auto">প্রস্থান</button>
+        </div>
+      </div>
+
+      <div class="ptabs" id="profileTabs">
+        <button type="button" class="active" data-ptab="details">বিবরণ</button>
+        <button type="button" data-ptab="prefs">পছন্দ</button>
+        <button type="button" data-ptab="security">নিরাপত্তা</button>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="stack">
+          <div class="card ptab" id="ptab-details">
+            <h3>ব্যক্তিগত ও দোকানের তথ্য <span class="en">Profile details</span></h3>
+            <p class="small muted" style="margin-top:4px">এই তথ্যগুলো আপনার ড্যাশবোর্ড, রিপোর্ট আর সহায়কের উত্তর সাজাতে ব্যবহার হয়। শুধু এই ব্রাউজারে ডেমো হিসেবে থাকে।</p>
+            <div class="grid g2e" style="margin-top:14px">
+              <div class="field">
+                <label for="pfName">আপনার নাম</label>
+                <input id="pfName" type="text" autocomplete="name" placeholder="যেমন: রহিম উদ্দিন" />
+              </div>
+              <div class="field">
+                <label for="pfPhone">মোবাইল নম্বর</label>
+                <input id="pfPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="০১৭xxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="pfShop">দোকান / প্রতিষ্ঠানের নাম</label>
+                <input id="pfShop" type="text" autocomplete="organization" placeholder="যেমন: রহিম জেনারেল স্টোর" />
+              </div>
+              <div class="field">
+                <label for="pfArea">এলাকা / শহর</label>
+                <input id="pfArea" type="text" placeholder="যেমন: ডেমরা, ঢাকা" />
+              </div>
+              <div class="field">
+                <label for="pfRole">অ্যাকাউন্টের ধরন</label>
+                <select id="pfRole">
+                  <option value="shop">দোকান মালিক</option>
+                  <option value="retail">খুচরা বিক্রেতা</option>
+                  <option value="wholesale">পাইকারি ব্যবসায়ী</option>
+                  <option value="supplier">সরবরাহকারী</option>
+                  <option value="customer">শুধু ক্রেতা</option>
+                </select>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="tiny muted">সর্বশেষ পরিবর্তন এই ব্রাউজারে সংরক্ষিত</span>
+              <div class="row" style="gap:8px">
+                <button class="btn sm" type="button" id="pfReset">আগের অবস্থায় ফিরুন</button>
+                <button class="btn primary sm" type="button" id="pfSave">পরিবর্তন সংরক্ষণ করুন</button>
+              </div>
+            </div>
+            <div class="autherr" id="pfErr" hidden></div>
+            <div class="banner green" id="pfSaved" hidden>প্রোফাইল সংরক্ষিত — আপনার তথ্য এই ব্রাউজারে আপডেট হয়েছে।</div>
+          </div>
+
+          <div class="card ptab" id="ptab-prefs" hidden>
+            <h3>পছন্দ ও ঘোষণা <span class="en">Preferences &amp; alerts</span></h3>
+            <div class="prefrow">
+              <div><strong>ভাষা</strong><p class="tiny muted">বাংলা / English</p></div>
+              <div class="langswitch" id="profileLang">
+                <button type="button" data-lang="bn" class="active">বাংলা</button>
+                <button type="button" data-lang="en">English</button>
+              </div>
+            </div>
+            <label class="prefrow">
+              <div><strong>মেয়াদ সতর্কতা</strong><p class="tiny muted">মেয়াদ শেষের আগে সতর্ক বার্তা</p></div>
+              <input class="switch" type="checkbox" id="prefExpiry" />
+            </label>
+            <label class="prefrow">
+              <div><strong>বাজারদর সতর্কতা</strong><p class="tiny muted">দর বাড়লে বা কমলে জানান</p></div>
+              <input class="switch" type="checkbox" id="prefMarket" />
+            </label>
+            <label class="prefrow">
+              <div><strong>সাপ্তাহিক অপচয় রিপোর্ট</strong><p class="tiny muted">প্রতি শনিবার সংক্ষিপ্ত হিসাব দেখান</p></div>
+              <input class="switch" type="checkbox" id="prefWeekly" />
+            </label>
+            <div class="banner amber" style="margin-top:14px">ঘোষণা শুধু ডেমো — কোনো আসল SMS বা ইমেইল পাঠানো হয় না।</div>
+          </div>
+
+          <div class="card ptab" id="ptab-security" hidden>
+            <h3>পাসওয়ার্ড পরিবর্তন <span class="en">Change password</span></h3>
+            <p class="tiny muted" style="margin-top:4px">এটি ডেমো — পাসওয়ার্ড শুধু এই ব্রাউজারে সংরক্ষিত হয়, কোথাও পাঠানো হয় না।</p>
+            <div class="stack" style="gap:12px;margin-top:14px">
+              <div class="field">
+                <label for="secOld">বর্তমান পাসওয়ার্ড</label>
+                <input id="secOld" type="password" autocomplete="current-password" />
+              </div>
+              <div class="grid g2e">
+                <div class="field">
+                  <label for="secNew">নতুন পাসওয়ার্ড</label>
+                  <input id="secNew" type="password" autocomplete="new-password" />
+                </div>
+                <div class="field">
+                  <label for="secNew2">নতুন পাসওয়ার্ড আবার</label>
+                  <input id="secNew2" type="password" autocomplete="new-password" />
+                </div>
+              </div>
+              <div class="autherr" id="secErr" hidden></div>
+              <div class="banner green" id="secSaved" hidden>পাসওয়ার্ড আপডেট হয়েছে।</div>
+              <div class="row"><button class="btn primary sm" id="secSave" type="button">পাসওয়ার্ড সংরক্ষণ করুন</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>অ্যাকাউন্ট সংক্ষেপ <span class="en">Account summary</span></h3>
+            <div class="kv"><span>নাম</span><strong id="pfSumName">রহিম উদ্দিন</strong></div>
+            <div class="kv"><span>ভূমিকা</span><strong id="pfSumRole">দোকান মালিক</strong></div>
+            <div class="kv"><span>দোকান</span><strong id="pfSumShop">রহিম জেনারেল স্টোর</strong></div>
+            <div class="kv"><span>এলাকা</span><strong id="pfSumArea">ডেমরা, ঢাকা</strong></div>
+            <div class="kv"><span>মোবাইল</span><strong id="pfSumPhone">০১৭১২৩৪৫৬৭৮</strong></div>
+            <div class="kv"><span>যোগদান</span><strong>৩ ডিসেম্বর ২০২৬</strong></div>
+            <div class="kv"><span>অবস্থা</span><strong>ডেমো অ্যাকাউন্ট</strong></div>
+          </div>
+
+          <div class="card">
+            <h3>সাম্প্রতিক কাজ <span class="en">Recent activity</span></h3>
+            <p class="tiny muted" style="margin-top:4px">এই ব্রাউজারের ডেমো — রেকর্ড কোথাও পাঠানো হয় না।</p>
+            <div class="kv"><span>আজ লগইন</span><strong>৩:১০ PM</strong></div>
+            <div class="kv"><span>আজ দাম যাচাই</span><strong>৪ বার</strong></div>
+            <div class="kv"><span>গতকাল অপচয় রিপোর্ট</span><strong>দেখা হয়েছে</strong></div>
+            <div class="kv"><span>সহায়ক ব্যবহার</span><strong>৭ বার</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--bad-line)">
+            <h3>ডেমো অ্যাকাউন্ট <span class="en">Demo account</span></h3>
+            <p class="tiny muted" style="margin-top:4px">এই ব্রাউজার থেকে সব ডেমো তথ্য মুছে যাবে।</p>
+            <div class="row" style="margin-top:12px">
+              <button class="btn sm" type="button" id="profileLogout">প্রস্থান</button>
+              <button class="btn sm" type="button" id="pfDelete" style="color:var(--bad);border-color:var(--bad-line)">মুছে ফেলুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footnote">
+      <strong>RetailMind · Round 1 public prototype.</strong>
+      এটি শুধু ফ্রন্টএন্ড মকআপ — কোনো ব্যাকএন্ড, ডেটাবেস বা AI সংযোগ নেই। সব পণ্য, দাম, বিক্রি এবং অপচয়ের সংখ্যা <strong>নমুনা (illustrative)</strong>, বাস্তব দোকানের ডেটা নয়। Functional backend, database ও AI মডেল ১১ ডিসেম্বরের পরে বিল্ড ফেজে তৈরি হবে। ততক্ষণ পর্যন্ত ফিচারগুলো শুধু UI দেখায়।
+    </div>
+  </main>
+
+  <nav class="bottomnav" id="bottomnav"></nav>
+</div>
+
+<script>
+  var ICONS = {
+    home:'<path d="M3 10.2 12 3.5l9 6.7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20v-4"/>',
+    scale:'<path d="M12 4v16M6 20h12M12 7 5 10m7-3 7 3"/><path d="M2.8 10 5 15.2a2.6 2.6 0 0 0 4.7 0L7.5 10"/><path d="M16.5 10 19 15.2a2.6 2.6 0 0 0 4.7 0" opacity="0"/>',
+    leaf:'<path d="M20 4C10 4 4 9 4 16c0 2 1 4 1 4s2-1 4-1c7 0 11-6 11-15z"/><path d="M4.5 19.5C7 14 11 10.5 16 8.5"/>',
+    chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/>',
+    user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6"/>'
+  };
+
+
+  /* ---------- roles: who is using the app changes what they see ---------- */
+  var CHOSEN_ROLE = 'shop';
+  var ROLE_KEY = 'retailmind.role.v1';
+
+  var ROLE_META = {
+    shop:      { bn:'দোকান মালিক', en:'Shop owner' },
+    retail:    { bn:'খুচরা বিক্রেতা', en:'Retailer' },
+    wholesale: { bn:'পাইকারি ব্যবসায়ী', en:'Wholesaler' },
+    supplier:  { bn:'সরবরাহকারী', en:'Supplier' },
+    customer:  { bn:'শুধু ক্রেতা', en:'Customer' }
+  };
+
+  var ROLE_DEMO = {
+    shop:      { name:'রহিম উদ্দিন', shop:'রহিম জেনারেল স্টোর', area:'ডেমরা, ঢাকা', phone:'01712345678', pass:'demo1234', role:'shop' },
+    retail:    { name:'সাবিনা আক্তার', shop:'সবুজ স্টোর চেইন', area:'মিরপুর, ঢাকা', phone:'01712345678', pass:'demo1234', role:'retail' },
+    wholesale: { name:'করিম মিয়া', shop:'করিম ডিস্ট্রিবিউশন', area:'নারায়ণগঞ্জ', phone:'01712345678', pass:'demo1234', role:'wholesale' },
+    supplier:  { name:'একতার ফুডস', shop:'একতার ফুডস লিমিটেড', area:'টঙ্গী, গাজীপুর', phone:'01712345678', pass:'demo1234', role:'supplier' },
+    customer:  { name:'নাসরিন সুলতানা', shop:'মিরপুর, ঢাকা', area:'মিরপুর, ঢাকা', phone:'01712345678', pass:'demo1234', role:'customer' }
+  };
+
+  var ROLE_NAV = {
+    shop:      ['home','shop','expiry','price','waste','assistant','profile'],
+    retail:    ['home','shop','expiry','market','price','waste','assistant','profile'],
+    wholesale: ['home','shop','market','price','waste','assistant','profile'],
+    supplier:  ['home','shop','market','price','assistant','profile'],
+    customer:  ['home','market','price','assistant','profile']
+  };
+
+  var NAV_ALIAS = {
+    wholesale: { shop:{ bn:'গুদাম', short:'গুদাম', en:'Warehouse', title:'গুদাম', sub:'Warehouse · bulk stock & dispatch' } },
+    supplier:  { shop:{ bn:'ক্যাটালগ', short:'ক্যাটালগ', en:'Catalogue', title:'ক্যাটালগ', sub:'Catalogue · products & supply' },
+                 market:{ bn:'চাহিদা', short:'চাহিদা', en:'Demand', title:'চাহিদা', sub:'Demand · shop orders & signals' } },
+    customer:  { market:{ bn:'বাজারদর', short:'বাজারদর', en:'Market rates', title:'বাজারদর', sub:'Market rates · neighbourhood prices' },
+                 price:{ bn:'ন্যায্য দাম', short:'দাম', en:'Fair price', title:'ন্যায্য দাম', sub:'Fair price · check before you buy' } }
+  };
+
+  var AICONS = {
+    alert:'<path d="M12 8v5m0 3.5v.5"/><path d="M10.3 3.9 2.6 17.2A1.6 1.6 0 0 0 4 19.6h16a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a1.6 1.6 0 0 0-3.4 0Z"/>',
+    tag:'<path d="M20.6 12.6 12.6 20.6a2 2 0 0 1-2.8 0L3 13.8V3h10.8l6.8 6.8a2 2 0 0 1 0 2.8Z"/><circle cx="7.8" cy="7.8" r="1.1"/>',
+    bag:'<path d="M4 7h16l-1.4 12.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20v-4"/>',
+    box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    truck:'<path d="M2.5 7h11v9h-11z"/><path d="M13.5 10.5H18l3.5 3.2V16h-8"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/>'
+  };
+
+  function act(o){
+    return '<div class="action ' + (o.tone || '') + '">'
+      + '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (AICONS[o.ic] || AICONS.box) + '</svg></div>'
+      + '<div><h4>' + o.t + (o.tag ? ' <span class="chip ' + (o.tagClass || '') + '">' + o.tag + '</span>' : '') + '</h4>'
+      + '<p>' + o.d + '</p><div class="btns">'
+      + o.b.map(function (x) { return '<button class="btn sm ' + (x[2] || '') + '" data-goto="' + x[1] + '">' + x[0] + '</button>'; }).join('')
+      + '</div></div></div>';
+  }
+
+  var ROLE_HOME = {
+    shop: {
+      lead:'আজকের কাজগুলো এক জায়গায় — কোন ব্যাচ আগে বিক্রি করবেন, কোথায় ছাড় দেবেন, আর কী কিনবেন না।',
+      score:4,
+      kpis:[['আজকের বিক্রি','৳18,450','+৬% গত ৭ দিনের তুলনায়'],['আজকের লাভ','৳3,120','মার্জিন ১৬.৯%'],['স্টক মূল্য','৳2,42,000','৮টি পণ্যে ৬টি ব্যাচ নিকটে'],['এই মাসে অপচয়','4.2 kg','৳1,180 ক্ষতি · মেয়াদ ও ভাঙা']],
+      actions:[
+        { ic:'alert', tone:'urgent', t:'দুধের ব্যাচ আগে বিক্রি করুন', tag:'জরুরি', tagClass:'red', d:'Milk Vita ১ লিটার · ব্যাচ M-2411 · ১৪ প্যাক · মেয়াদ শেষ ২ দিনে। FEFO নিয়মে আগে এটি বিক্রি করুন।', b:[['FEFO তালিকা','expiry','primary'],['অপচয় দেখুন','waste','ghost']] },
+        { ic:'tag', tone:'warn', t:'দইয়ে ছাড় ভাবুন', tag:'বিক্রি ধীর', tagClass:'amber', d:'মিষ্টি দই ৫০০g · ৮ প্যাক · ৩ দিনে মেয়াদ, দিনে মাত্র ৩ প্যাক বিক্রি হচ্ছে। ১০% ছাড়ে মেয়াদের আগে শেষ হওয়ার সম্ভাবনা বেশি।', b:[['মেয়াদ দেখুন','expiry']] },
+        { ic:'bag', t:'আজ তেল কিনবেন না', tag:'সাশ্রয় ৳1,850', d:'সয়াবিন তেল ৫ লিটার · বর্তমান স্টক ৯ দিনের চাহিদা কভার করছে। এখন কিনলে স্টক ও টাকা আটকে থাকবে।', b:[['স্টক দেখুন','shop']] },
+        { ic:'chart', t:'ঈদের চাহিদা বাড়ছে — চাল ও চিনি', tag:'DemandPulse', tagClass:'blue', d:'ক্যালেন্ডার অনুযায়ী চাহিদা বাড়ার সময় আসছে। বর্তমান স্টক ৪ দিনের; ২ ব্যাগ চাল যোগ করার পরামর্শ (আপনার অনুমোদনের পর)।', b:[['বাজার ব্রিফিং','market']] }
+      ]
+    },
+    retail: {
+      lead:'আপনার আউটলেটের বিক্রি, দ্রুত চলতি পণ্য আর মেয়াদ — সব একসাথে, প্রতিদিন সকালে।',
+      score:5,
+      kpis:[['আজকের বিক্রি','৳62,300','+৯% গত সপ্তাহের তুলনায়'],['আজকের লাভ','৳9,480','মার্জিন ১৫.২%'],['দ্রুত চলতি পণ্য','৮টি','৩টি পণ্যে স্টক শেষের পথে'],['এই মাসে অপচয়','6.8 kg','৳1,940 ক্ষতি · ৪টি আউটলেটে']],
+      actions:[
+        { ic:'alert', tone:'urgent', t:'শীর্ষ বিক্রিত ৩টি পণ্য শেষ হচ্ছে', tag:'আজ', tagClass:'red', d:'চাল ৫০kg, চিনি ১kg ও সয়াবিন তেল — তিনটি আউটলেটে ২ দিনের কম স্টক আছে। অর্ডার দিলে ডেলিভারি ২ দিনে।', b:[['স্টক দেখুন','shop','primary'],['অর্ডার করুন','shop','ghost']] },
+        { ic:'tag', tone:'warn', t:'ধীর বিক্রির ক্যাটাগরিতে অফার', tag:'বিক্রি ধীর', tagClass:'amber', d:'প্যাকেটজাত নাস্তা · ৩ আউটলেটে ১১ দিনে মাত্র ২২ প্যাক বিক্রি। কম্বো অফারে মেয়াদের আগে শেষ হতে পারে।', b:[['মেয়াদ দেখুন','expiry']] },
+        { ic:'chart', t:'দাম যাচাইয়ে ৩টি পণ্য সন্দেহজনক', tag:'Fair-Price', tagClass:'blue', d:'সরবরাহকারীর ইনভয়েস MRP-এর চেয়ে ৬–৯% বেশি দেখাচ্ছে। পেমেন্টের আগে যাচাই করুন।', b:[['দাম যাচাই','price']] },
+        { ic:'box', t:'সরবরাহকারীর দাম তুলনা করুন', tag:'সাশ্রয় ৳4,200', d:'একই মানের চাল তিন সরবরাহকারীতে ৳2–3/kg পার্থক্য। মাসিক ক্রয়ে আনুমানিক সাশ্রয় ৳4,200 (নমুনা)।', b:[['তুলনা দেখুন','market']] }
+      ]
+    },
+    wholesale: {
+      lead:'আজকের অর্ডার, পেন্ডিং ডেলিভারি আর বাকির হিসাব — একটি পর্দায়।',
+      score:6,
+      kpis:[['আজকের অর্ডার','৳1,84,500','১৪টি অর্ডার · ৫টি নতুন'],['পেন্ডিং ডেলিভারি','১২টি','৩টি আজকের মধ্যে'],['বাকি','৳46,200','৭ দোকান · ৩০ দিনের বেশি ২টি'],['শীর্ষ SKU','চাল ৫০kg','৪২০ ব্যাগ · ৩ দিনের স্টক']],
+      actions:[
+        { ic:'box', tone:'urgent', t:'৫টি দোকানের অর্ডার প্রস্তুত', tag:'আজ', tagClass:'red', d:'ডেমরা ও যাত্রাবাড়ীর ৫টি দোকান আজ বিকেলের মধ্যে ডেলিভারি চেয়েছে। চাল, চিনি ও তেল মিলিয়ে ২৩ ব্যাগ/বোতল।', b:[['গুদাম দেখুন','shop','primary'],['ডেলিভারি তালিকা','shop','ghost']] },
+        { ic:'chart', t:'চালের চাহিদা বাড়ছে', tag:'DemandPulse', tagClass:'blue', d:'গত ২ সপ্তাহে খুচরা দোকানের চাহিদা ১৮% বেড়েছে। পরের চালান ১০% বাড়ানোর পরামর্শ (আপনার অনুমোদনের পর)।', b:[['চাহিদা দেখুন','market']] },
+        { ic:'tag', tone:'warn', t:'ক্রয়মূল্য কমেছে — স্টক বাড়ান', tag:'সাশ্রয়', tagClass:'amber', d:'মিল গেটে চালের দাম ৳2/kg কমেছে। ৪ দিনের মধ্যে কিনলে ৪২০ ব্যাগে আনুমানিক ৳840 সাশ্রয়।', b:[['দাম যাচাই','price']] },
+        { ic:'bag', t:'বাকি আদায়ের তালিকা', tag:'৳46,200', d:'৭টি দোকানের বাকি আছে; ২টির ৩০ দিন পার হয়েছে। মেয়াদ ও বাকি একসাথে দেখে সিদ্ধান্ত নিন।', b:[['বিস্তারিত','shop']] }
+      ]
+    },
+    supplier: {
+      lead:'কোন দোকান কী চাইছে, কোথায় চাহিদা বাড়ছে, আর কোন ব্যাচ আগে পাঠাতে হবে — সব এক জায়গায়।',
+      score:4,
+      kpis:[['নতুন অর্ডার','১৪টি','৫টি অনুমোদনের অপেক্ষায়'],['আজকের ডেলিভারি','৯টি','২টি রুটে'],['আওতাভুক্ত দোকান','৩২টি','সক্রিয় · এই মাসে'],['ফেরত','২টি','মেয়াদ নিকটে · ৳3,400']],
+      actions:[
+        { ic:'box', tone:'urgent', t:'৫টি নতুন অর্ডার অনুমোদন করুন', tag:'আজ', tagClass:'red', d:'ডেমরা, মিরপুর ও নারায়ণগঞ্জ থেকে মোট ২৩টি আইটেমের অর্ডার এসেছে। অনুমোদনের পর রুটে যোগ হবে।', b:[['অর্ডার দেখুন','shop','primary'],['চাহিদা দেখুন','market','ghost']] },
+        { ic:'chart', t:'আগামী সপ্তাহের চাহিদা পূর্বাভাস', tag:'DemandPulse', tagClass:'blue', d:'চাল ও চিনির চাহিদা ১২–১৮% বাড়ার সম্ভাবনা। ২টি গুদামে স্টক বাড়ানোর পরামর্শ (নমুনা পূর্বাভাস)।', b:[['পূর্বাভাস দেখুন','market']] },
+        { ic:'tag', tone:'warn', t:'মেয়াদ নিকটে — দ্রুত সরবরাহ', tag:'FEFO', tagClass:'amber', d:'দুধ ও দইয়ের ২টি ব্যাচের মেয়াদ ৫ দিনের মধ্যে। নিকটবর্তী ৬টি দোকানে আগে পাঠানো হলে ফেরত কমবে।', b:[['ক্যাটালগ দেখুন','shop']] },
+        { ic:'truck', t:'আজকের ডেলিভারি রুট', tag:'৯টি স্টপ', d:'ডেমরা → যাত্রাবাড়ী → মিরপুর। রুট সাজালে আনুমানিক ২২ কিমি কম যাবে (নমুনা)।', b:[['রুট দেখুন','shop']] }
+      ]
+    },
+    customer: {
+      lead:'কাছের দোকানে আজ কী ছাড়, কোন পণ্যের দাম কত — আর কেনার আগে দাম ঠিক আছে কি না।',
+      score:3,
+      kpis:[['এই সপ্তাহে সাশ্রয়','৳320','৬টি কেনাকাটায়'],['কাছের অফার','৭টি','২ কিমি এর মধ্যে'],['ন্যায্য দামে পণ্য','৫টি','আজ যাচাই করা'],['অপচয় ঠেকানো','3.1 kg','আপনার কেনাকাটায়']],
+      actions:[
+        { ic:'tag', tone:'urgent', t:'কাছের দোকানে আজ ছাড়', tag:'২ কিমি', tagClass:'red', d:'মিরপুর ১০-এ ৩টি দোকানে চাল, ডাল ও তেলে ৫–৮% ছাড় (নমুনা অফার)।', b:[['অফার দেখুন','market','primary']] },
+        { ic:'chart', t:'আজকের বাজারদর', tag:'Market rates', tagClass:'blue', d:'চাল ৳72/kg · চিনি ৳125/kg · ডিম ৳12.5/pcs — গত সপ্তাহের তুলনায় প্রায় অপরিবর্তিত (নমুনা)।', b:[['বাজারদর দেখুন','market']] },
+        { ic:'alert', tone:'warn', t:'মেয়াদ নিকটে — কম দামে', tag:'সাশ্রয়', tagClass:'amber', d:'২টি দোকানে দই ও দুধের ব্যাচ মেয়াদের আগে কম দামে দেওয়া হচ্ছে। কিনলে অপচয় কমে।', b:[['দেখুন','market']] },
+        { ic:'scale', t:'দাম ঠিক আছে কি না যাচাই করুন', tag:'Fair-Price', d:'দোকানে চাওয়া দাম MRP-এর সাথে মিলিয়ে দেখুন — বেশি হলে জানিয়ে দিন।', b:[['দাম যাচাই','price']] }
+      ]
+    }
+  };
+
+  var NAV = [
+    { id:'home',      bn:'আজকের কাজ', short:'আজ',       en:'Today',           title:'আজকের কাজ',    sub:"Today's Action Center",  icon:'home' },
+    { id:'shop',      bn:'দোকান',      short:'দোকান',    en:'Shop Manager',    title:'দোকান',        sub:'Shop Manager · stock, sales & loss', icon:'box' },
+    { id:'expiry',    bn:'মেয়াদ',      short:'মেয়াদ',   en:'ExpiryGuard',     title:'মেয়াদ',       sub:'ExpiryGuard · FEFO & expiry alerts', icon:'clock' },
+    { id:'market',    bn:'বাজার',      short:'বাজার',    en:'Market Pulse',    title:'বাজার',        sub:'Market Pulse · demand & policy', icon:'chart' },
+    { id:'price',     bn:'ন্যায্য দাম', short:'দাম',      en:'Fair-Price Guard',title:'ন্যায্য দাম',  sub:'Fair-Price Guard · check vs MRP', icon:'scale' },
+    { id:'waste',     bn:'অপচয়',       short:'অপচয়',     en:'Waste Report',    title:'অপচয়',        sub:'Waste & loss report', icon:'leaf' },
+    { id:'assistant', bn:'সহায়ক',      short:'সহায়ক',    en:'AI Assistant',    title:'সহায়ক',        sub:'AI Assistant · Bangla first', icon:'chat' },
+    { id:'profile',   bn:'প্রোফাইল',    short:'প্রোফাইল',  en:'Profile',         title:'প্রোফাইল',      sub:'Profile · account details & settings', icon:'user' }
+  ];
+
+  function svg(name){
+    var inner = name === 'scale'
+      ? '<path d="M12 4v16M6 20h12M12 7 5 10m7-3 7 3"/><path d="M2.8 9.6 5 14.6a2.4 2.4 0 0 0 4.4 0L7.2 9.6"/><path d="M16.8 9.6 19 14.6a2.4 2.4 0 0 0 4.4 0"/>'
+      : ICONS[name];
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+  }
+
+  var navlist = document.getElementById('navlist');
+  var bottomnav = document.getElementById('bottomnav');
+  var viewTitle = document.getElementById('viewTitle');
+  var viewSub = document.getElementById('viewSub');
+
+  var CURRENT_ROLE = 'shop';
+
+  function navItem(role, id){
+    var item = NAV.filter(function(n){ return n.id === id; })[0];
+    if (!item) return null;
+    var alias = (NAV_ALIAS[role] || {})[id];
+    return alias ? Object.assign({}, item, alias) : item;
+  }
+
+  function navFor(role){
+    return (ROLE_NAV[role] || ROLE_NAV.shop).map(function(id){ return navItem(role, id); }).filter(Boolean);
+  }
+
+  function buildNav(role){
+    CURRENT_ROLE = role;
+    navlist.innerHTML = '';
+    bottomnav.innerHTML = '';
+    navFor(role).forEach(function(item){
+      var b = document.createElement('button');
+      b.className = 'navbtn';
+      b.dataset.view = item.id;
+      b.innerHTML = svg(item.icon) + '<span>' + item.bn + '<small>' + item.en + '</small></span>';
+      b.addEventListener('click', function(){ go(item.id); });
+      navlist.appendChild(b);
+
+      var m = document.createElement('button');
+      m.dataset.view = item.id;
+      m.innerHTML = svg(item.icon) + '<span>' + item.short + '</span>';
+      m.addEventListener('click', function(){ go(item.id); });
+      bottomnav.appendChild(m);
+    });
+  }
+
+  function applyRole(role){
+    role = ROLE_META[role] ? role : 'shop';
+    buildNav(role);
+    var cfg = ROLE_HOME[role] || ROLE_HOME.shop;
+    var hero = document.querySelector('#view-home .hero p');
+    if (hero) hero.textContent = cfg.lead;
+    var score = document.querySelector('#view-home .score b');
+    if (score) score.textContent = cfg.score;
+    var view = document.getElementById('view-home');
+
+    var kpis = document.querySelectorAll('#view-home .grid.g4 .kpi');
+    cfg.kpis.forEach(function(k, i){
+      if (!kpis[i]) return;
+      var l = kpis[i].querySelector('.lbl'); if (l) l.textContent = k[0];
+      var v = kpis[i].querySelector('.val'); if (v) v.textContent = k[1];
+      var d = kpis[i].querySelector('.dlt');
+      if (d) { d.textContent = k[2]; d.classList.toggle('warn', i === 3); }
+    });
+
+    var box = document.querySelector('#view-home .actions');
+    if (box){ box.innerHTML = cfg.actions.map(act).join(''); bindGoto(box); }
+
+    var stack = document.getElementById('homeStack');
+    if (stack) stack.hidden = (role === 'customer');
+
+    document.querySelectorAll('.navbtn, .bottomnav button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.view === 'home');
+    });
+    var nm = document.getElementById('navRoleName');
+    if (nm){ nm.textContent = ROLE_META[role].bn; }
+    applyLangTo(view);
+    applyLangTo(document.querySelector('.topbar'));
+  }
+
+  function bindGoto(root){
+    (root || document).querySelectorAll('[data-goto]').forEach(function(btn){
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function(){ go(btn.dataset.goto); });
+    });
+  }
+
+  function go(id){
+    var allowed = navFor(CURRENT_ROLE).map(function(n){ return n.id; });
+    if (allowed.length && allowed.indexOf(id) === -1) id = 'home';
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + id); });
+    document.querySelectorAll('.navbtn, .bottomnav button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.view === id);
+    });
+    var item = navItem(CURRENT_ROLE, id);
+    if (item){
+      viewTitle.textContent = item.title; viewSub.textContent = item.sub;
+      applyLangTo(viewTitle); applyLangTo(viewSub);
+    }
+    if (id === 'profile'){ renderProfile(); }
+    document.title = item ? ('RetailMind — ' + item.en) : 'RetailMind';
+    window.scrollTo({ top:0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    countUp(document.getElementById('view-' + id));
+  }
+
+  /* ---------- motion: KPI count-up (presentation only, no data changes) ---------- */
+  var BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+  var countRuns = [];
+
+  function reducedMotion(){
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function finishCounters(){
+    countRuns.forEach(function (run) {
+      if (run.raf) cancelAnimationFrame(run.raf);
+      run.el.textContent = run.final;
+    });
+    countRuns = [];
+  }
+
+  function bnNum(str){
+    return str.replace(/[0-9]/g, function (d) { return BN_DIGITS.charAt(+d); });
+  }
+
+  function countUp(root){
+    if (!root || reducedMotion() || typeof window.requestAnimationFrame !== 'function') return;
+    Array.prototype.forEach.call(root.querySelectorAll('.kpi .val, .hero .score b'), function (el) {
+      var raw = el.textContent;
+      var m = raw && raw.match(/[0-9০-৯][0-9০-৯,.]*/);
+      if (!m) return;
+      var token = m[0];
+      var latin = token.replace(/[০-৯]/g, function (d) { return String(d.charCodeAt(0) - 0x09E6); });
+      var target = parseFloat(latin.replace(/,/g, ''));
+      if (!isFinite(target) || target <= 0) return;
+      var decimals = (latin.split('.')[1] || '').length;
+      if (decimals > 2) return;
+      var useBn = /[০-৯]/.test(token);
+      var prefix = raw.slice(0, m.index);
+      var suffix = raw.slice(m.index + token.length);
+      var start = null;
+      var run = { el: el, final: raw, raf: 0 };
+      countRuns.push(run);
+      function frame(now){
+        if (start === null) start = now;
+        var p = Math.min(1, (now - start) / 850);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var text = (target * eased).toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+        el.textContent = prefix + (useBn ? bnNum(text) : text) + suffix;
+        if (p < 1) run.raf = requestAnimationFrame(frame);
+        else el.textContent = raw;
+      }
+      run.raf = requestAnimationFrame(frame);
+    });
+  }
+
+  bindGoto(document);
+
+  var hash = (location.hash || '').replace('#', '');
+  go(NAV.some(function(n){ return n.id === hash; }) ? hash : 'home');
+
+  /* ---------- lookup / price check ---------- */
+  var REF = {
+    rice:      { name:'চাল (প্রতি kg)', mrp:72,  lo:66,  hi:78  },
+    sugar:     { name:'চিনি (প্রতি kg)', mrp:125, lo:118, hi:135 },
+    oil:       { name:'সয়াবিন তেল (প্রতি লিটার)', mrp:185, lo:175, hi:195 },
+    milk:      { name:'দুধ (প্রতি লিটার)', mrp:90,  lo:85,  hi:95  },
+    egg:       { name:'ডিম (প্রতি পিস)', mrp:12.5,lo:11.5,hi:14  },
+    dal:       { name:'মসুর ডাল (প্রতি kg)', mrp:145, lo:135, hi:160 },
+    chanachur: { name:'চানাচুর ২৫০g', mrp:60,  lo:55,  hi:65  }
+  };
+
+  function money(n){ return '৳' + (Math.round(n * 100) / 100).toLocaleString('en-US'); }
+
+  function checkPrice(){
+    var key = document.getElementById('prodSel').value;
+    var r = REF[key];
+    var input = parseFloat(document.getElementById('priceInput').value);
+    var box = document.getElementById('priceResult');
+    var title = document.getElementById('priceTitle');
+    var body = document.getElementById('priceBody');
+    box.className = 'result';
+    if (!isFinite(input) || input <= 0){
+      box.classList.add('bad');
+      title.textContent = 'দাম লিখুন';
+      body.textContent = 'একটি বৈধ দাম লিখুন (যেমন ৭৫)।';
+      applyLangTo(box);
+      return;
+    }
+    var text, cls;
+    if (input <= r.mrp){
+      text = 'দাম MRP-এর সমান বা নিচে — স্বাভাবিক পরিসরে।';
+      cls = 'ok';
+      title.textContent = 'স্বাভাবিক পরিসরে';
+    } else if (input <= r.hi){
+      text = 'দাম MRP-এর উপরে, তবে স্বাভাবিক মৌসুমি পরিসরের মধ্যে।';
+      cls = 'warn';
+      title.textContent = 'মৌসুমি সীমার মধ্যে — তবু লক্ষ্য রাখুন';
+    } else {
+      text = 'দাম স্বাভাবিক মৌসুমি পরিসরের উপরে — সম্ভবত আইনি সীমার উপরে। সংশ্লিষ্ট কর্তৃপক্ষের সাথে যাচাই করুন; এটি আইনি রায় নয়।';
+      cls = 'bad';
+      title.textContent = 'সম্ভবত আইনি সীমার উপরে';
+    }
+    box.classList.add(cls);
+    body.innerHTML = '<span>' + r.name + '</span> · MRP ' + money(r.mrp) + ' · <span>স্বাভাবিক পরিসর</span> ' + money(r.lo) + '–' + money(r.hi) +
+      '<br>' + text +
+      '<br><span class="tiny muted">সূত্র: নমুনা রেফারেন্স দর · যাচাই করা হয়নি</span>';
+    applyLangTo(box);
+  }
+
+  document.getElementById('checkPriceBtn').addEventListener('click', checkPrice);
+  document.getElementById('prodSel').addEventListener('change', function(){
+    var r = REF[this.value];
+    document.getElementById('priceInput').value = Math.round(r.mrp);
+    checkPrice();
+  });
+
+  /* ---------- shop search & add ---------- */
+  var searchInput = document.getElementById('shopSearch');
+  if (searchInput){
+    searchInput.addEventListener('input', function(){
+      var q = this.value.trim().toLowerCase();
+      document.querySelectorAll('#productTable tbody tr').forEach(function(tr){
+        tr.style.display = !q || tr.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+  }
+
+  var addBtn = document.getElementById('addProductBtn');
+  if (addBtn){
+    addBtn.addEventListener('click', function(){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><span class="name">নতুন পণ্য<small>বিল্ড ফেজে যোগ হবে</small></span></td>' +
+        '<td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>' +
+        '<td><span class="chip grey">মকআপ</span></td>';
+      document.querySelector('#productTable tbody').prepend(tr);
+      applyLangTo(tr);
+      addBtn.textContent = 'সংরক্ষণ বিল্ড ফেজে';
+      applyLangTo(addBtn);
+      addBtn.disabled = true;
+    });
+  }
+
+  /* ---------- assistant (scripted demo) ---------- */
+  var chatBody = document.getElementById('chatBody');
+  var chatInput = document.getElementById('chatInput');
+
+  function addMsg(text, who, src){
+    var d = document.createElement('div');
+    d.className = 'msg ' + (who === 'me' ? 'me' : 'bot');
+    d.innerHTML = text + (src ? '<span class="src">' + src + '</span>' : '');
+    chatBody.appendChild(d);
+    applyLangTo(d);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return d;
+  }
+
+  function answer(q){
+    var s = q.toLowerCase();
+    if (/ব্যাচ|batch|যোগ|add/.test(s)){
+      return 'ধাপ ১: “দোকান” পর্দায় “+ নতুন ব্যাচ” চাপুন। ধাপ ২: পণ্য বেছে নিন, ব্যাচ নম্বর ও মেয়াদের তারিখ লিখুন। ধাপ ৩: স্টক সংখ্যা দিন। ব্যাচ নম্বর ও মেয়াদ অবশ্যই আসল প্যাকেট থেকে — অনুমান নয়। (এটি ডেমো উত্তর; ব্যাচ সংরক্ষণ বিল্ড ফেজে হবে।)';
+    }
+    if (/ক্ষতি|loss|হিসাব/.test(s)){
+      return 'নমুনা হিসাবে এই মাসে সবচেয়ে বেশি ক্ষতি দুধে — ৳765, মেয়াদ শেষের কারণে (৩ ব্যাচ)। এরপর দই ৳420, চানাচুর ৳240, টমেটো ৳95। মোট ৳1,180। <br><br>এই সংখ্যাগুলো “অপচয়” পর্দার নমুনা ডেটা।';
+    }
+    if (/ঈদ|eid|কিনব|কিনবো|চাল/.test(s) && /ঈদ|eid|কিনব|কিনবো/.test(s)){
+      return 'DemandPulse অনুযায়ী ঈদের সময় চাল, চিনি ও ডালের চাহিদা বাড়ে। <br><br>এই মুহূর্তে চালের স্টক ৪ দিনের (৬ ব্যাগ), দিনে ০.৭ ব্যাগ বিক্রি। ঈদের চাহিদা বাড়লে ২ ব্যাগ যোগ করা যেতে পারে — ৳6,500 খরচ। আপনি অনুমোদন দিলেই তালিকায় যোগ হবে (ডেমো)।';
+    }
+    if (/দাম|price|ঠিক|mrp/.test(s)){
+      return 'মিনিকেট চালের MRP ৳72/kg; স্বাভাবিক পরিসর ৳66–৳78। এখন বাজারে ৳82 শোনা যাচ্ছে — সম্ভবত আইনি সীমার উপরে, তবে এটি আইনি রায় নয়; সংশ্লিষ্ট কর্তৃপক্ষের সাথে যাচাই করুন।<br><br>নমুনা রেফারেন্স দর, বাস্তব সূত্র যাচাই করা হয়নি।';
+    }
+    if (/মেয়াদ|expiry|এক্সপায়ারি/.test(s)){
+      return 'মেয়াদের ক্রমটি দেখুন “মেয়াদ” পর্দায়। সবচেয়ে আগে: দুধ ১L (২ দিন বাকি, ১৪ প্যাক)। মেয়াদের তারিখ সবসময় রেকর্ড বা যাচাই করা হয় — কখনো অনুমান করা হয় না।';
+    }
+    return 'এই প্রশ্নের নির্ভরযোগ্য তথ্য আমার কাছে নেই। আমি অনুমান করব না। আপনার দোকানের ডেটা বা কোনো অফিসিয়াল সূত্র দিলে আমি সেটার ভিত্তিতে উত্তর দিতে পারব।';
+  }
+
+  function send(text){
+    var q = (text || chatInput.value || '').trim();
+    if (!q) return;
+    addMsg(q, 'me');
+    chatInput.value = '';
+    var typing = document.createElement('div');
+    typing.className = 'msg bot typing';
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    chatBody.appendChild(typing);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    setTimeout(function(){
+      typing.remove();
+      addMsg(answer(q), 'bot', 'ডেমো উত্তর · স্ক্রিপ্ট করা, আসল AI নয়');
+    }, 520);
+  }
+
+  document.getElementById('chatSend').addEventListener('click', function(){ send(); });
+  chatInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') send(); });
+  document.querySelectorAll('#quickChips button').forEach(function(b){
+    b.addEventListener('click', function(){ send(b.dataset.q); });
+  });
+
+  /* ---------- auth (demo only — nothing leaves the browser) ---------- */
+  var SESSION_KEY = 'retailmind.session.v1';
+  var ACCOUNT_KEY = 'retailmind.account.v1';
+  var DEMO_ACC = { name:'রহিম উদ্দিন', shop:'রহিম জেনারেল স্টোর', area:'ডেমরা, ঢাকা', phone:'01712345678', pass:'demo1234', role:'shop' };
+
+  function readStore(k){ try{ return JSON.parse(window.localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+  function writeStore(k, v){ try{ window.localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function clearStore(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+
+  function bnDigits(v){
+    return String(v || '').replace(/[০-৯]/g, function(d){ return String(d.charCodeAt(0) - 0x09E6); });
+  }
+  function normPhone(v){ return bnDigits(v).replace(/\D/g, ''); }
+  function initials(name){
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'RM';
+    if (parts.length === 1) return parts[0].slice(0, 2);
+    return parts[0].charAt(0) + parts[parts.length - 1].charAt(0);
+  }
+
+  var ROLE_LABELS = {
+    retail:'খুচরা বিক্রেতা', shop:'দোকান মালিক', wholesale:'পাইকারি ব্যবসায়ী',
+    supplier:'সরবরাহকারী', customer:'শুধু ক্রেতা'
+  };
+
+  function selectedRole(){
+    var el = document.querySelector('input[name="regRole"]:checked');
+    return el ? el.value : 'shop';
+  }
+
+  function syncRole(){
+    document.querySelectorAll('.roleopt').forEach(function(o){
+      var i = o.querySelector('input');
+      o.classList.toggle('on', !!(i && i.checked));
+    });
+    var label = document.getElementById('regShopLabel');
+    var input = document.getElementById('regShop');
+    if (!label || !input) return;
+    var map = {
+      retail:    { label:'দোকানের নাম', ph:'যেমন: রহিম জেনারেল স্টোর' },
+      shop:      { label:'দোকানের নাম', ph:'যেমন: রহিম জেনারেল স্টোর' },
+      wholesale: { label:'প্রতিষ্ঠানের নাম', ph:'যেমন: করিম ডিস্ট্রিবিউশন' },
+      supplier:  { label:'সরবরাহকারী প্রতিষ্ঠান', ph:'যেমন: একতার ফুডস' },
+      customer:  { label:'আপনার এলাকা / শহর', ph:'যেমন: মিরপুর, ঢাকা' }
+    };
+    var m = map[selectedRole()] || map.shop;
+    label.textContent = m.label;
+    input.placeholder = m.ph;
+    applyLangTo(label);
+    applyLangTo(input);
+  }
+
+  document.querySelectorAll('input[name="regRole"]').forEach(function(i){
+    i.addEventListener('change', syncRole);
+  });
+  syncRole();
+
+  /* ---------- language: বাংলা / English ---------- */
+  var EN_MAP = window.RM_I18N || {};
+  var GLOSSARY = window.RM_GLOSSARY || [];
+  var LANG_KEY = 'retailmind.lang.v1';
+  var LANG = 'bn';
+  var ORIG_TEXT = new WeakMap();
+  var ORIG_ATTR = new WeakMap();
+  var ATTR_LIST = ['placeholder', 'title', 'aria-label', 'alt'];
+
+  function bnToAscii(v){
+    return String(v).replace(/[০-৯]/g, function(d){ return String(d.charCodeAt(0) - 0x09E6); });
+  }
+
+  function trCore(core){
+    if (!core) return core;
+    var map = EN_MAP || window.RM_I18N || {};
+    var gloss = GLOSSARY || window.RM_GLOSSARY || [];
+    if (Object.prototype.hasOwnProperty.call(map, core)) return map[core];
+    var conv = bnToAscii(core);
+    if (conv !== core && Object.prototype.hasOwnProperty.call(map, conv)) return map[conv];
+    var out = core;
+    gloss.forEach(function(pair){
+      if (out.indexOf(pair[0]) !== -1) out = out.split(pair[0]).join(pair[1]);
+    });
+    return out.replace(/[০-৯]/g, function(d){ return String(d.charCodeAt(0) - 0x09E6); });
+  }
+
+  function splitWS(raw){
+    var lead = raw.match(/^\s*/)[0];
+    var trail = raw.match(/\s*$/)[0];
+    return { lead: lead, core: raw.slice(lead.length, raw.length - trail.length), trail: trail };
+  }
+
+  function applyNode(node){
+    if (!node) return;
+    if (!ORIG_TEXT) ORIG_TEXT = new WeakMap();
+    if (!ORIG_ATTR) ORIG_ATTR = new WeakMap();
+    if (node.nodeType === 3){
+      var raw = node.nodeValue;
+      if (LANG !== 'en'){
+        if (raw && ORIG_TEXT.has(node)){
+          node.nodeValue = ORIG_TEXT.get(node);
+          ORIG_TEXT.delete(node);
+        }
+        return;
+      }
+      if (!raw || !/[\u0980-\u09FF]/.test(raw)) return;
+      var p = splitWS(raw);
+      if (!p.core) return;
+      if (!ORIG_TEXT.has(node)) ORIG_TEXT.set(node, raw);
+      node.nodeValue = p.lead + trCore(p.core) + p.trail;
+      return;
+    }
+    if (node.nodeType === 1){
+      (ATTR_LIST || []).forEach(function(a){
+        var v = node.getAttribute(a);
+        var store = ORIG_ATTR.get(node) || {};
+        if (LANG !== 'en'){
+          if (store[a] !== undefined){
+            node.setAttribute(a, store[a]);
+            delete store[a];
+            ORIG_ATTR.set(node, store);
+          }
+          return;
+        }
+        if (!v || !/[\u0980-\u09FF]/.test(v)) return;
+        if (store[a] === undefined) store[a] = v;
+        node.setAttribute(a, trCore(v.trim()));
+        ORIG_ATTR.set(node, store);
+      });
+    }
+  }
+
+  function applyLangTo(root){
+    var start = root || document.body;
+    if (!start) return;
+    applyNode(start);
+    if (!start.querySelectorAll) return;
+    var walker = document.createTreeWalker(start, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function(n){
+        var tag = n.nodeType === 1 ? n.nodeName : (n.parentNode && n.parentNode.nodeName);
+        if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var list = [];
+    while (walker.nextNode()) list.push(walker.currentNode);
+    list.forEach(applyNode);
+  }
+
+  function setLang(lang, save){
+    if (typeof finishCounters === 'function') finishCounters();
+    LANG = lang === 'en' ? 'en' : 'bn';
+    if (save) writeStore(LANG_KEY, LANG);
+    document.documentElement.setAttribute('lang', LANG);
+    document.querySelectorAll('.langswitch button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.lang === LANG);
+    });
+    applyLangTo(document.body);
+  }
+
+  /* ---------- theme: light / dark, one persisted preference ---------- */
+  var THEME_KEY = 'retailmind.theme.v1';
+
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncThemeButtons(theme){
+    var dark = theme === 'dark';
+    document.querySelectorAll('#themeBtn, #authNight').forEach(function(b){
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('title', dark ? 'লাইট মোড' : 'ডার্ক মোড');
+      b.setAttribute('aria-label', dark ? 'লাইট মোড' : 'ডার্ক মোড');
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0c1821' : '#f3f6f7');
+  }
+
+  function applyTheme(theme, save){
+    theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    if (save){ try { window.localStorage.setItem(THEME_KEY, theme); } catch(e){} }
+    syncThemeButtons(theme);
+  }
+
+  function toggleTheme(){ applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); }
+
+  applyTheme(currentTheme(), false);
+  ['themeBtn', 'authNight'].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', toggleTheme);
+  });
+
+  document.querySelectorAll('.langswitch button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang, true); });
+  });
+
+  document.querySelectorAll('.rtile').forEach(function(t){
+    t.addEventListener('click', function(){ openAuthStep(t.dataset.role, 'login'); });
+  });
+  var authBack = document.getElementById('authBack');
+  if (authBack) authBack.addEventListener('click', showRoleStep);
+  /* the theme toggle is wired once above, so day/night stays one global preference */
+
+  var authScreen = document.getElementById('auth');
+  var loginForm = document.getElementById('loginForm');
+  var registerForm = document.getElementById('registerForm');
+
+  function formErr(id, msg){
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!msg){ el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = msg;
+    applyLangTo(el);
+  }
+
+  function setAuthTab(mode){
+    var reg = mode === 'register';
+    document.querySelectorAll('.authtabs button').forEach(function(b){
+      var on = b.dataset.auth === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    loginForm.hidden = reg;
+    registerForm.hidden = !reg;
+    document.getElementById('authTitle').textContent = reg ? 'নতুন অ্যাকাউন্ট খুলুন' : 'আবার স্বাগতম';
+    document.getElementById('authLead').textContent = reg
+      ? 'দোকানের নাম আর মোবাইল নম্বর দিয়ে শুরু করুন — ডেমোতে এক মিনিটও লাগবে না।'
+      : 'আপনার দোকানের ড্যাশবোর্ডে ঢুকুন।';
+    applyLangTo(document.getElementById('authTitle'));
+    applyLangTo(document.getElementById('authLead'));
+  }
+
+  document.querySelectorAll('.authtabs button').forEach(function(b){
+    b.addEventListener('click', function(){ setAuthTab(b.dataset.auth); });
+  });
+
+  function showRoleStep(){
+    authScreen.hidden = false;
+    document.body.classList.add('auth-open');
+    document.getElementById('roleStep').hidden = false;
+    document.getElementById('authStep').hidden = true;
+    window.scrollTo(0, 0);
+    applyLangTo(authScreen);
+  }
+
+  function openAuthStep(role, mode){
+    CHOSEN_ROLE = ROLE_META[role] ? role : 'shop';
+    writeStore(ROLE_KEY, CHOSEN_ROLE);
+    authScreen.hidden = false;
+    document.body.classList.add('auth-open');
+    document.getElementById('roleStep').hidden = true;
+    document.getElementById('authStep').hidden = false;
+    var chip = document.getElementById('authRoleChip');
+    if (chip) chip.textContent = ROLE_META[CHOSEN_ROLE].bn;
+    var lead = document.getElementById('authLead');
+    if (lead && !document.getElementById('loginForm').hidden) lead.textContent = 'আপনার ড্যাশবোর্ডে ঢুকুন।';
+    var radio = document.querySelector('input[name="regRole"][value="' + CHOSEN_ROLE + '"]');
+    if (radio){ radio.checked = true; syncRole(); }
+    setAuthTab(mode || 'login');
+    document.getElementById('loginPhone').value = '';
+    document.getElementById('loginPass').value = '';
+    formErr('loginErr', '');
+    formErr('regErr', '');
+    window.scrollTo(0, 0);
+    applyLangTo(authScreen);
+  }
+
+  function showAuth(mode, role){
+    if (role) { openAuthStep(role, mode); return; }
+    showRoleStep();
+  }
+
+  function enterApp(acc){
+    authScreen.hidden = true;
+    document.body.classList.remove('auth-open');
+    acc = acc || {};
+    if (!ROLE_META[acc.role]) acc.role = CHOSEN_ROLE || 'shop';
+    writeStore(SESSION_KEY, { name: acc.name, shop: acc.shop, area: acc.area, phone: acc.phone, role: acc.role });
+    applyRole(acc.role);
+    var roleEl = document.getElementById('sessionRole');
+    if (roleEl){ roleEl.textContent = ROLE_LABELS[acc.role] || ROLE_LABELS.shop; applyLangTo(roleEl); }
+    var av = document.getElementById('sessionAv');
+    if (av) av.textContent = initials(acc.name || acc.shop);
+    var shopEl = document.getElementById('sessionShop');
+    if (shopEl){ shopEl.textContent = acc.shop || 'আমার দোকান'; applyLangTo(shopEl); }
+    var meta = document.getElementById('sessionMeta');
+    if (meta){ meta.textContent = (acc.area ? acc.area + ' · ' : '') + '3 Dec 2026'; applyLangTo(meta); }
+    var greet = document.getElementById('heroGreet');
+    if (greet){ greet.textContent = acc.name || acc.shop || 'দোকান'; applyLangTo(greet); }
+    renderProfile();
+    go('home');
+  }
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var phone = normPhone(document.getElementById('loginPhone').value);
+    var pass = document.getElementById('loginPass').value;
+    if (phone.length !== 11 || phone.slice(0, 2) !== '01'){
+      formErr('loginErr', '১১ ডিজিটের মোবাইল নম্বর লিখুন (০১ দিয়ে শুরু)।'); return;
+    }
+    if (!pass){ formErr('loginErr', 'পাসওয়ার্ড লিখুন।'); return; }
+    var demo = ROLE_DEMO[CHOSEN_ROLE] || DEMO_ACC;
+    var stored = readStore(ACCOUNT_KEY);
+    var acc = null;
+    if (normPhone(demo.phone) === phone) acc = demo;
+    else if (stored && normPhone(stored.phone) === phone) acc = stored;
+    if (!acc){
+      formErr('loginErr', 'এই নম্বরে কোনো ডেমো অ্যাকাউন্ট নেই। “নতুন অ্যাকাউন্ট” তৈরি করুন, অথবা ডেমো অ্যাকাউন্ট ব্যবহার করুন।'); return;
+    }
+    if (pass !== acc.pass){
+      formErr('loginErr', 'পাসওয়ার্ড মিলছে না। ডেমো পাসওয়ার্ড: demo1234'); return;
+    }
+    formErr('loginErr', '');
+    enterApp(acc);
+  });
+
+  registerForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('regName').value.trim();
+    var shop = document.getElementById('regShop').value.trim();
+    var phone = normPhone(document.getElementById('regPhone').value);
+    var pass = document.getElementById('regPass').value;
+    var pass2 = document.getElementById('regPass2').value;
+    if (name.length < 2){ formErr('regErr', 'আপনার নাম লিখুন (কমপক্ষে ২ অক্ষর)।'); return; }
+    var role = selectedRole();
+    if (shop.length < 2){
+      formErr('regErr', role === 'customer' ? 'আপনার এলাকা / শহর লিখুন।' : 'দোকানের নাম লিখুন।'); return;
+    }
+    if (phone.length !== 11 || phone.slice(0, 2) !== '01'){
+      formErr('regErr', '১১ ডিজিটের মোবাইল নম্বর লিখুন (০১ দিয়ে শুরু)।'); return;
+    }
+    if (pass.length < 6){ formErr('regErr', 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'); return; }
+    if (pass !== pass2){ formErr('regErr', 'দুইবার লেখা পাসওয়ার্ড মিলছে না।'); return; }
+    if (!document.getElementById('regTerms').checked){
+      formErr('regErr', 'চালিয়ে যেতে ডেমো শর্তাবলি মেনে নিন।'); return;
+    }
+    var existing = readStore(ACCOUNT_KEY);
+    if (existing && normPhone(existing.phone) === phone){
+      formErr('regErr', 'এই নম্বরে ইতিমধ্যে একটি ডেমো অ্যাকাউন্ট আছে — লগইন করুন।'); return;
+    }
+    var acc = {
+      name:name, shop:shop, phone:phone, pass:pass, role:role,
+      area: role === 'customer' ? '' : 'ডেমো এরিয়া, ঢাকা'
+    };
+    writeStore(ACCOUNT_KEY, acc);
+    formErr('regErr', '');
+    enterApp(acc);
+  });
+
+  document.getElementById('demoLogin').addEventListener('click', function(){
+    enterApp(ROLE_DEMO[CHOSEN_ROLE] || readStore(ACCOUNT_KEY) || DEMO_ACC);
+  });
+
+  document.getElementById('forgotBtn').addEventListener('click', function(){
+    formErr('loginErr', 'ডেমোতে পাসওয়ার্ড রিসেট নেই। “ডেমো অ্যাকাউন্ট দিয়ে দেখুন” চাপুন, অথবা নতুন অ্যাকাউন্ট তৈরি করুন।');
+  });
+
+  /* ---------- profile (demo, stored in this browser) ---------- */
+  var PREF_KEY = 'retailmind.prefs.v1';
+
+  function profileAcc(){
+    var d = (typeof DEMO_ACC !== 'undefined' && DEMO_ACC) ? DEMO_ACC : null;
+    return readStore(SESSION_KEY) || readStore(ACCOUNT_KEY) || d;
+  }
+
+  function saveAcc(acc){
+    var stored = readStore(ACCOUNT_KEY) || {};
+    var merged = {
+      name: acc.name, shop: acc.shop, area: acc.area, phone: normPhone(acc.phone),
+      role: acc.role, pass: stored.pass || acc.pass || DEMO_ACC.pass
+    };
+    writeStore(ACCOUNT_KEY, merged);
+    writeStore(SESSION_KEY, { name:merged.name, shop:merged.shop, area:merged.area, phone:merged.phone, role:merged.role });
+    return merged;
+  }
+
+  function setVal(id, v){ var el = document.getElementById(id); if (el) el.value = v || ''; }
+  function setTxt(id, v){ var el = document.getElementById(id); if (el) el.textContent = v || ''; }
+
+  function syncHeader(acc){
+    acc = acc || {};
+    var labels = ROLE_LABELS || { shop:'দোকান মালিক' };
+    var roleEl = document.getElementById('sessionRole');
+    if (roleEl) roleEl.textContent = labels[acc.role] || labels.shop;
+    var av = document.getElementById('sessionAv');
+    if (av) av.textContent = initials(acc.name || acc.shop);
+    var shopEl = document.getElementById('sessionShop');
+    if (shopEl) shopEl.textContent = acc.shop || 'আমার দোকান';
+    var meta = document.getElementById('sessionMeta');
+    if (meta) meta.textContent = (acc.area ? acc.area + ' · ' : '') + '3 Dec 2026';
+    var greet = document.getElementById('heroGreet');
+    if (greet) greet.textContent = acc.name || acc.shop || 'দোকান';
+    applyLangTo(document.querySelector('.topbar'));
+    applyLangTo(document.getElementById('view-home'));
+  }
+
+  function renderProfile(){
+    var acc = profileAcc() || { name:'', shop:'', area:'', phone:'', role:'shop' };
+    var labels = (typeof ROLE_LABELS !== 'undefined' && ROLE_LABELS) || { shop:'দোকান মালিক' };
+    var role = labels[acc.role] || labels.shop;
+    setTxt('profileAv', initials(acc.name || acc.shop));
+    setTxt('profileName', acc.name || acc.shop || 'আমার দোকান');
+    setTxt('profileSub', role + ' · ' + (acc.shop || 'আমার দোকান'));
+    setTxt('profileRoleChip', role);
+    setTxt('profilePhoneChip', acc.phone || '');
+    setVal('pfName', acc.name);
+    setVal('pfShop', acc.shop);
+    setVal('pfArea', acc.area);
+    setVal('pfPhone', acc.phone);
+    setVal('pfRole', acc.role || 'shop');
+    setTxt('pfSumName', acc.name || '—');
+    setTxt('pfSumRole', role);
+    setTxt('pfSumShop', acc.shop || '—');
+    setTxt('pfSumArea', acc.area || '—');
+    setTxt('pfSumPhone', acc.phone || '—');
+    var pfErr = document.getElementById('pfErr'); if (pfErr) pfErr.hidden = true;
+    var saved = document.getElementById('pfSaved'); if (saved) saved.hidden = true;
+    var prefs = readStore(PREF_KEY) || { expiry:true, market:true, weekly:false };
+    var pe = document.getElementById('prefExpiry');
+    var pm = document.getElementById('prefMarket');
+    var pw = document.getElementById('prefWeekly');
+    if (pe) pe.checked = !!prefs.expiry;
+    if (pm) pm.checked = !!prefs.market;
+    if (pw) pw.checked = !!prefs.weekly;
+    applyLangTo(document.getElementById('view-profile'));
+  }
+
+  function pfErrShow(msg){
+    var box = document.getElementById('pfErr');
+    if (!box) return;
+    box.textContent = msg;
+    box.hidden = !msg;
+    applyLangTo(box);
+  }
+
+  function saveProfile(){
+    var name = (document.getElementById('pfName').value || '').trim();
+    var shop = (document.getElementById('pfShop').value || '').trim();
+    var area = (document.getElementById('pfArea').value || '').trim();
+    var phone = normPhone(document.getElementById('pfPhone').value);
+    var role = document.getElementById('pfRole').value;
+    if (name.length < 2){ pfErrShow('নাম কমপক্ষে ২ অক্ষরের হতে হবে।'); return; }
+    if (shop.length < 2){ pfErrShow('দোকানের নাম লিখুন।'); return; }
+    if (area.length < 2){ pfErrShow('এলাকা লিখুন।'); return; }
+    if (phone.length !== 11 || phone.slice(0, 2) !== '01'){
+      pfErrShow('১১ ডিজিটের মোবাইল নম্বর লিখুন (০১ দিয়ে শুরু)।'); return;
+    }
+    pfErrShow('');
+    var merged = saveAcc({ name:name, shop:shop, area:area, phone:phone, role:role });
+    renderProfile();
+    var ok = document.getElementById('pfSaved');
+    if (ok){ ok.hidden = false; applyLangTo(ok); }
+    syncHeader(merged);
+  }
+
+  function savePrefs(){
+    writeStore(PREF_KEY, {
+      expiry: !!document.getElementById('prefExpiry').checked,
+      market: !!document.getElementById('prefMarket').checked,
+      weekly: !!document.getElementById('prefWeekly').checked
+    });
+  }
+
+  function changePass(){
+    var oldPass = document.getElementById('secOld').value;
+    var p1 = document.getElementById('secNew').value;
+    var p2 = document.getElementById('secNew2').value;
+    var err = document.getElementById('secErr');
+    var ok = document.getElementById('secSaved');
+    if (ok) ok.hidden = true;
+    var acc = profileAcc();
+    var stored = readStore(ACCOUNT_KEY) || {};
+    var current = stored.pass || acc.pass || DEMO_ACC.pass;
+    function fail(msg){
+      err.textContent = msg;
+      err.hidden = false;
+      applyLangTo(err);
+    }
+    err.hidden = true;
+    if (oldPass !== current){ fail('বর্তমান পাসওয়ার্ড মিলছে না।'); return; }
+    if (p1.length < 6){ fail('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'); return; }
+    if (p1 !== p2){ fail('দুইবার লেখা নতুন পাসওয়ার্ড মিলছে না।'); return; }
+    var merged = saveAcc(acc);
+    merged.pass = p1;
+    writeStore(ACCOUNT_KEY, merged);
+    document.getElementById('secOld').value = '';
+    document.getElementById('secNew').value = '';
+    document.getElementById('secNew2').value = '';
+    if (ok){ ok.hidden = false; applyLangTo(ok); }
+  }
+
+  function profileTab(tab){
+    document.querySelectorAll('#profileTabs button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.ptab === tab);
+    });
+    document.querySelectorAll('#view-profile .ptab').forEach(function(c){
+      c.hidden = c.id !== 'ptab-' + tab;
+    });
+  }
+
+  document.querySelectorAll('#profileTabs button').forEach(function(b){
+    b.addEventListener('click', function(){ profileTab(b.dataset.ptab); });
+  });
+  document.getElementById('pfSave').addEventListener('click', saveProfile);
+  document.getElementById('pfReset').addEventListener('click', renderProfile);
+  ['prefExpiry', 'prefMarket', 'prefWeekly'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', savePrefs);
+  });
+  document.getElementById('secSave').addEventListener('click', changePass);
+  document.getElementById('profileLogoutTop').addEventListener('click', function(){
+    clearStore(SESSION_KEY); showAuth('login');
+  });
+  document.getElementById('profileLogout').addEventListener('click', function(){
+    clearStore(SESSION_KEY); showAuth('login');
+  });
+  document.getElementById('pfDelete').addEventListener('click', function(){
+    clearStore(ACCOUNT_KEY); clearStore(SESSION_KEY); clearStore(PREF_KEY);
+    showAuth('register');
+  });
+  var topShop = document.querySelector('.topbar .shopbox');
+  if (topShop){
+    topShop.addEventListener('click', function(){ go('profile'); });
+    topShop.setAttribute('title', 'প্রোফাইল খুলুন');
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    clearStore(SESSION_KEY);
+    showAuth('login');
+  });
+
+  var savedRole = readStore(ROLE_KEY);
+  if (ROLE_META[savedRole]) CHOSEN_ROLE = savedRole;
+  var savedSession = readStore(SESSION_KEY);
+  if (savedSession && savedSession.phone){ enterApp(savedSession); }
+  else { showRoleStep(); }
+
+  setLang(readStore(LANG_KEY) || 'bn', false);
+</script>
+</body>
+</html>
