@@ -60,10 +60,23 @@ The submitted version is a frontend demonstration prototype. Backend, database, 
 - Connect suppliers and distributors.
 - Test the platform with local retailers.
 
-## Team
+## Team Information
 **Team Name:** Team Disaster  
 **Competition:** Aethermind Innovation Competition 2026  
 **Track:** 03 – Daily Goods (FMCG) & Retail
+**Project:** RetailMind AI
+
+### Team Members
+
+| Name | Role |
+|---|---|
+| Abu Farhan Md. Kaif Sharkar | Team Leader & Product Development Lead |
+| Mst Saifa Binta Sneha | AI & Data Intelligence Lead |
+| Nabila Nawshin | Technical Lead & Backend Systems Engineer |
+
+### Team Contribution
+
+All three members contribute to development, research, documentation, testing, and final presentation.
 
 ---
 
